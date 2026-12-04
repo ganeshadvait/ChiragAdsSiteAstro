@@ -1,9 +1,8 @@
 ---
 // Astro port of insurenceadvisor.jsx (static).
-// First card: desktop → WhatsApp, mobile → call (ContactCta).
+// First card ("Check EMI Options"): WhatsApp on desktop + mobile.
 // Second card ("Call Our Advisors"): call on desktop + mobile.
-import ContactCta from "@/components/ContactCta.astro";
-import { getPhoneForPath, toTel } from "@/constants/contact";
+import { WHATSAPP_URL, getPhoneForPath, toTel } from "@/constants/contact";
 
 type Card = {
   titlePrefix?: string;
@@ -40,7 +39,7 @@ const buttonClass =
         {idx === 1 ? (
           <a href={toTel(phoneNumber)} class={buttonClass}>{card.buttonText}</a>
         ) : (
-          <ContactCta class={buttonClass}>{card.buttonText}</ContactCta>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" class={buttonClass}>{card.buttonText}</a>
         )}
       </div>
     ))}
