@@ -1,6 +1,6 @@
 ---
 // Astro port of costdepends.jsx (static).
-import ContactCta from "@/components/ContactCta.astro";
+import { WHATSAPP_URL } from "@/constants/contact";
 
 type Item = { icon: string; titleBold: string; titleRest?: string };
 
@@ -34,6 +34,6 @@ const { heading, items, ctaText } = Astro.props;
     </div>
 
     {/* CTA */}
-    <ContactCta class="mt-6 w-full bg-[#17a388] text-white font-semibold rounded-full py-3.5 flex items-center justify-center gap-2 text-lg hover:bg-emerald-700 transition"><span>{ctaText}</span></ContactCta>
+    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" class="mt-6 w-full bg-[#17a388] text-white font-semibold rounded-full py-3.5 flex items-center justify-center gap-2 text-lg hover:bg-emerald-700 transition"><span>{ctaText}</span></a>
   </div>
 </section>

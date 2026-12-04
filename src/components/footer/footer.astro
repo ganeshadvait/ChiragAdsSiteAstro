@@ -4,7 +4,7 @@ import Image from "@/lib/Image.astro";
 const data = {
   description:
     "Lorem ipsum dolor sit amet consectetur. Aliquet morbi amet nec diam. Vel massa commodo viverra.Lorem ipsum dolor sit amet consectetur. Aliquet morbi amet nec diam",
-  logo: "/Chirag-New-logo_.webp",
+  logo: "/logos/logo-t.png",
   forpatients: [
     { text: "About Us", url: "#" },
     { text: "FAQs", url: "#" },
@@ -36,12 +36,12 @@ const { footerdesc, footernumber, extradesc } = Astro.props;
   <div class="inner_footer max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12 flex flex-col lg:flex-row gap-8 lg:gap-10">
     {/* LOGO + DESCRIPTION */}
     <div class="column c_one w-full lg:w-[38%] xl:w-[40%]">
-      <a href="#" class="footer_logo inline-block"><Image
+      <a href="#" class="footer_logo block w-full"><Image
           src={data.logo}
           alt="Chirag Global Hospitals logo"
           width={200}
           height={60}
-          class="logo-fade w-[170px] md:w-[200px] h-auto"
+          class="logo-fade h-auto"
         /></a>
       <p class="text-gray-600 mt-3 footer_description text-sm md:text-[15px] leading-relaxed max-w-md">{footerdesc}</p>
       {extradesc && (
