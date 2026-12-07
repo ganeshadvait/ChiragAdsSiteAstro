@@ -765,15 +765,22 @@ a {
 }
 
 /* Accordion Content (Hidden by Default) */
+/* Grid 0fr → 1fr opens to the answer's full height with no fixed cap,
+   so long answers are never cut off (a max-height cap clipped them on mobile). */
 .accordion_content {
-  overflow: hidden;
-  max-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
   transform: translateY(-5px);
   transition:
-    max-height 0.4s ease-in-out,
+    grid-template-rows 0.4s ease-in-out,
     opacity 0.3s ease-in-out,
     transform 0.3s ease-in-out;
+}
+
+.accordion_content > div {
+  overflow: hidden;
+  min-height: 0;
 }
 
 /* .accordion_content p{
@@ -782,10 +789,9 @@ a {
   } */
 /* Show Content When Open */
 .accordion.active .accordion_content {
-  max-height: 200px;
+  grid-template-rows: 1fr;
   opacity: 1;
   transform: translateY(0);
-  padding: 20px 0 0;
 }
 
 /* Fade-in Animation */
@@ -808,6 +814,7 @@ a {
 .faq_answer {
   font-size: 16px;
   line-height: 2.4em;
+  padding-top: 20px;
 }
 
 @media (max-width: 768px) {

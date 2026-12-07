@@ -1,6 +1,6 @@
 ---
-// Astro port of faq.tsx. Single-open accordion; the script toggles the same
-// classes and inline styles React did.
+// Astro port of faq.tsx. Single-open accordion; the script only toggles the
+// "active" class. Open/close height is handled in CSS (globals.css, .accordion_content).
 type FAQ = {
   faqquestion: string;
   faqanswer: string;
@@ -12,8 +12,6 @@ type Props = {
 };
 
 const { faqs, className = "" } = Astro.props;
-
-const closedStyle = "max-height:0px;opacity:0;transform:translateY(-10px);transition:all 0.3s ease";
 ---
 
 <section id="faqs" class="faqs_section mx-auto" data-faq>
@@ -28,8 +26,10 @@ const closedStyle = "max-height:0px;opacity:0;transform:translateY(-10px);transi
           </p>
         </div>
 
-        <div class="accordion_content" style={closedStyle}>
-          <p class="faq_answer">{faq.faqanswer}</p>
+        <div class="accordion_content">
+          <div>
+            <p class="faq_answer">{faq.faqanswer}</p>
+          </div>
         </div>
       </div>
     ))}
@@ -47,12 +47,6 @@ const closedStyle = "max-height:0px;opacity:0;transform:translateY(-10px);transi
         item.className = `accordion rounded-xl ${open ? "active" : ""}`;
         const icon = item.querySelector<HTMLElement>(".icon");
         if (icon) icon.className = `icon ${open ? "rotate" : ""}`;
-        const content = item.querySelector<HTMLElement>(".accordion_content");
-        if (content) {
-          content.style.maxHeight = open ? "200px" : "0px";
-          content.style.opacity = open ? "1" : "0";
-          content.style.transform = open ? "translateY(0)" : "translateY(-10px)";
-        }
       });
     };
 
