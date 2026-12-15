@@ -25,7 +25,7 @@ const videoType = videoSrc?.endsWith(".webm")
     ? "video/quicktime"
     : "video/mp4";
 
-const safeImageSrc = imageSrc && imageSrc.startsWith("/") ? imageSrc : "/ladypilestypes.png";
+const safeImageSrc = imageSrc && imageSrc.startsWith("/") ? imageSrc : "/ladypilestypes.webp";
 ---
 
 <section class="w-[95%] md:w-[96%] max-w-[1500px] mx-auto py-4">
@@ -37,7 +37,7 @@ const safeImageSrc = imageSrc && imageSrc.startsWith("/") ? imageSrc : "/ladypil
     <div class="w-full lg:w-1/2 flex justify-center">
       {imageSrc ? (
         <div class="w-full max-w-[520px] h-[240px] lg:h-[280px] relative rounded-lg overflow-hidden">
-          <Image src={safeImageSrc} alt="Treatment visual" fill class="object-cover" priority />
+          <Image src={safeImageSrc} alt="Treatment visual" fill sizes="(max-width: 1024px) 100vw, 520px" class="object-cover" />
         </div>
       ) : videoSrc ? (
         <video

@@ -35,7 +35,7 @@ const DEFAULT_CAUSES = [
 const {
   heading = "Causes & Risk Factors",
   intro = "Rectal prolapse develops when the structures supporting the rectum weaken. Understanding the causes helps in both treatment and prevention:",
-  image = "/rectalprolapse/causes and risk factor rectal prolapse.png",
+  image = "/rectalprolapse/causes and risk factor rectal prolapse.webp",
   imageAlt = "Causes and risk factors illustration",
   causes = DEFAULT_CAUSES,
 } = Astro.props;
@@ -60,6 +60,8 @@ const {
         <div class="w-full max-w-[460px] aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#EEECFC] via-[#F3EAFB] to-[#FDEEE6] flex items-center justify-center">
           {image ? (
             <img
+              loading="lazy"
+              decoding="async"
               src={image}
               alt={imageAlt}
               class="w-full h-full object-cover rounded-2xl"

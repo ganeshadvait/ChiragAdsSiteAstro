@@ -15,7 +15,7 @@ type Props = {
 const {
   heading = "What Is Pediatric Anal Care?",
   paragraphs,
-  image = "/ladypilestypes.png",
+  image = "/ladypilestypes.webp",
   imageAlt = "Pediatric anal care illustration",
   video,
   poster,
@@ -42,7 +42,7 @@ const items = paragraphs || [];
           {video ? (
             <video src={video} poster={poster} class="w-full h-full object-cover" autoplay muted loop playsinline controls></video>
           ) : (
-            <img src={image} alt={imageAlt} class="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={image} alt={imageAlt} class="w-full h-full object-cover" />
           )}
         </div>
       </div>

@@ -38,7 +38,7 @@ const { heading, points, buttonText, imageSrc, name, qualifications, designation
     <section class="w-full max-w-md mx-auto">
       {imageSrc && (
         <div class="relative w-full h-64 sm:h-80 md:h-[400px] rounded-xl overflow-hidden !z-0">
-          <Image src={imageSrc} alt={heading} fill class="object-cover  !z-0" />
+          <Image src={imageSrc} alt={heading} fill preload fetchpriority="high" sizes="(max-width: 768px) 100vw, 28rem" class="object-cover  !z-0" />
         </div>
       )}
       <div class="bg-gray-100 rounded-xl  max-w-md mx-auto px-4 py-6 -mt-4 z-100 relative">
