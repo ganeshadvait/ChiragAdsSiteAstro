@@ -1,0 +1,497 @@
+---
+// Fistula treatment for women. Same section order and layout as
+// /ladypiles/best-hospital-female-hemorrhoids-treatment-bangalore, with fistula content.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/header/header.astro";
+import LadyHeroSection from "@/components/partials/hero/ladypileshero.astro";
+import Number from "@/components/partials/number/number.astro";
+import RisksOfDelayPediatric from "@/components/partials/risksofdelaypediatric/risksofdelaypediatric.astro";
+import WhenConsult from "@/components/partials/whenconsult/whenconsult.astro";
+import Doctors from "@/components/partials/doctors/doctors.astro";
+import CostDepends from "@/components/partials/costdepends/costdepends.astro";
+import InsurenceAdvisor from "@/components/partials/insurenceadvisor/insurenceadvisor.astro";
+import WhyChoosePediatric from "@/components/partials/whychoosepediatric/whychoosepediatric.astro";
+import CtaBanner from "@/components/partials/ctabanner/ctabanner.astro";
+import Faqs from "@/components/faqs/faq.astro";
+import Form from "@/components/partials/form/from.astro";
+import HospitalLocation from "@/components/HospitalLocation/hospitallocations.astro";
+import FooterComponent from "@/components/footer/footer.astro";
+import WhyLaserBest from "@/components/partials/whylaserbest/whylaserbest.astro";
+import TreatmentOptions from "@/components/partials/treatmentoptions/treatmentoptions.astro";
+import HospitalComparisond from "@/components/dynamictable/dynamictables.astro";
+import DoctorsData from "@/data/doctorsdata";
+
+const doctor = DoctorsData.Proctology["Dr. Shreedevi"];
+
+const HeroData = {
+  heading: "Best Fistula Treatment for Women in Bangalore",
+  points: [
+    "Top female colorectal specialists",
+    "Safe and advanced laser treatment",
+    "Personalized care for women",
+    "Same-day discharge & faster recovery",
+    "Minimal pain, no stitches",
+  ],
+  buttonText: "Book Appointment",
+  imageSrc: doctor.url,
+  name: doctor.name,
+  qualifications: doctor.qualification,
+  designation: doctor.designation,
+  experience: doctor.experience,
+};
+
+const statsSectionData = {
+  heading: "Trusted by Women\nPatients",
+  description:
+    "Women receive safe, private, and effective fistula treatment with quicker recovery and dedicated medical support.",
+  stats: [
+    { value: "24 hr", label: "Discharge" },
+    { value: "180K+", label: "Patient Treated" },
+    { value: "3 Days", label: "Recovery Time" },
+    { value: "99.5%", label: "Success Rate" },
+  ],
+};
+
+const risksOfDelayData = {
+  heading: "Risks of Delaying Fistula Treatment",
+  intro: "",
+  image: "/fistula/risks of delaying fistula treatment.png",
+  imageAlt: "Risks of delaying fistula treatment",
+  risks: [
+    {
+      title: "Recurring Painful Abscesses",
+      description:
+        "A fistula does not heal on its own. Pus keeps collecting in the tract, leading to repeated painful swelling near the anus that may need emergency drainage.",
+    },
+    {
+      title: "Constant Discharge and Odour",
+      description:
+        "Ongoing pus or blood discharge causes wetness, foul smell and soiled clothing. This affects hygiene, comfort and confidence at work, at home and in social settings.",
+    },
+    {
+      title: "Spreading Infection",
+      description:
+        "Untreated infection can create new branches and openings, turning a simple fistula into a complex one. A recurring infection can also cause fever and general weakness.",
+    },
+    {
+      title: "Pain, Itching and Skin Irritation",
+      description:
+        "Continuous irritation around the anal area makes sitting, walking, travelling and intimacy uncomfortable, and can disturb sleep and daily routine.",
+    },
+    {
+      title: "Harder and Longer Treatment Later",
+      description:
+        "The longer a fistula is ignored, the more complex the surgery may become. Complex fistulas may need staged procedures and a longer recovery, and can raise the risk of bowel control problems.",
+    },
+  ],
+};
+
+const doctorsSectionData = {
+  heading: "Our Top Doctors",
+
+  topDoctors: [
+    {
+      name: "Dr. Rajasekhar M R",
+      designation: "MBBS, MS General Surgeon",
+      qualification: "Chairman, Chief Colorectal Surgeon & Proctologist",
+      experience: "30+ Years",
+      reviews: "99%",
+      img: "/doctorchiragcard.avif",
+    },
+    {
+      name: "Dr. Shreedevi KN",
+      designation: "MBBS, MS General Surgery, FSGE (Surgical Gastroenterology)",
+      qualification: "Head Colorectal Surgery & Proctology",
+      experience: "12 Years",
+      reviews: "99%",
+      img: "/doctorshreedevicard.avif",
+    },
+    {
+      name: "Dr. Padmanabh R Bhat",
+      designation: "MBBS, MS(Gen Surgery),FRCS(Edin)",
+      qualification: "General Surgeon",
+      experience: "28 Years",
+      reviews: "99%",
+      img: "/doctorpadmanabhcard.avif",
+    },
+  ],
+
+  moreDoctors: [
+    {
+      name: "Dr.Jyotsna Vemulapalli",
+      designation: "MBBS MS General Surgery",
+      qualification: "Colorectal Surgeon & Proctologist",
+      experience: "4 Years",
+      reviews: "99%",
+      img: "/doctorjyotsnacard.avif",
+    },
+  ],
+
+  banner: {
+    heading: "Consult The Doctor Now",
+    points: [
+      "Experienced colorectal specialists",
+      "Modern laser treatment methods",
+      "Proven treatment outcomes",
+    ],
+    buttonText: "Book Appointment",
+    imageSrc: "/ladypilesconsultthedoctor.png",
+  },
+};
+
+const defaultLocationHeading =
+  "Chirag Global Hospital - Trusted Fistula Treatment for Women in Bangalore";
+
+const treatmentCostDependsData = {
+  heading: "Treatment Cost Depends On",
+  items: [
+    {
+      titleBold: "Type of",
+      titleRest: "Procedure",
+      icon: "/typeofprocedure.png",
+    },
+    {
+      titleBold: "Severity of",
+      titleRest: "the Condition",
+      icon: "/severitydisease.png",
+    },
+    {
+      titleBold: "Patient’s",
+      titleRest: "Health Condition",
+      icon: "/pastmedical.png",
+    },
+    {
+      titleBold: "Contact",
+      titleRest: "for exact cost",
+      icon: "/contact.png",
+    },
+  ],
+  ctaText: "Chat with Our Expert",
+};
+
+const insuranceAdvisorData = {
+  cards: [
+    {
+      titlePrefix: "Easy",
+      titleHighlight: "Payment Options",
+      description:
+        "Enjoy hassle-free treatment and insurance support through GMoney, with zero processing fees and interest-free finance.",
+      image: "/checkinsurancecoverage.png",
+      imageAlt: "Payment options illustration",
+      buttonText: "Check EMI Options",
+    },
+    {
+      titlePrefix: "Talk To",
+      titleHighlight: "Women Care Advisor",
+      description:
+        "Get clear guidance on fistula treatment, costs, and recovery for women.",
+      image: "/talktohealthadvaiser.png",
+      imageAlt: "Women health advisor illustration",
+      buttonText: "Call Our Advisors",
+    },
+  ],
+};
+
+const InfoContent = {
+  theading: "Fistula Treatment for Women at Chirag Hospitals",
+  imageSrc: "/fistula/what is fistula.png",
+
+  title: "What Is a Fistula in Women?",
+  description:
+    "An anal fistula is a small abnormal tunnel between the inside of the anal canal and the skin near the anus. It usually forms after an anal abscess and causes repeated pain, swelling and pus discharge. In women, it can also develop after childbirth-related injury or because of conditions such as Crohn's disease. Many women feel embarrassed and delay seeing a doctor, but early treatment makes healing simpler and more successful.",
+
+  points: [
+    "Simple Fistula – A single, short and straight tract",
+    "Complex Fistula – Multiple or branching tracts, or tracts passing through more of the sphincter muscle",
+    "Recurrent Fistula – A fistula that returns after earlier treatment",
+  ],
+};
+
+const whenConsultData = {
+  heading: "Symptoms of Fistula",
+  subheading: "",
+  signs: [
+    "Pus or Blood Discharge Near the Anus",
+    "Pain, Especially While Sitting or Passing Stools",
+    "Swelling and Redness Around the Anus",
+    "Recurring Boil Near the Anus",
+    "Foul-Smelling Discharge",
+    "Skin Irritation and Itching",
+  ],
+};
+
+const treatmentOptionsData = {
+  heading: "Treatment Options for Fistula",
+  subheading:
+    "From medication to advanced laser therapy—comprehensive care for every stage of fistula",
+  options: [
+    {
+      icon: "zap",
+      title: "Medication",
+      description:
+        "Initial infection control with antibiotics and anti-inflammatory medications to manage symptoms",
+    },
+    {
+      icon: "wrench",
+      title: "Laser Fistula Treatment",
+      description:
+        "Minimally invasive laser therapy for precise, effective treatment with minimal tissue damage",
+    },
+    {
+      icon: "shield",
+      title: "LIFT Procedure",
+      description:
+        "Ligation of Intersphincteric Fistula Tract—preserves sphincter function with high success rate",
+    },
+    {
+      icon: "filetext",
+      title: "Fistulectomy",
+      description:
+        "Surgical removal of the fistula tract with reconstruction of affected tissue",
+    },
+    {
+      icon: "hexagon",
+      title: "Seton Placement",
+      description:
+        "Gradual fistula drainage using a specialized thread to promote healing and reduce pain",
+    },
+    {
+      icon: "smile",
+      title: "Glue Plug or Fibrin",
+      description:
+        "Minimally invasive biologic approach using specialized adhesives to seal fistula tracts",
+    },
+  ],
+};
+
+const whyLaserBestData = {
+  heading: "Why Laser Is a Preferred Treatment for Fistula in Women",
+  subheading: "",
+  image: "",
+  imageAlt: "",
+  points: [
+    {
+      title: "Minimally Invasive Procedure:",
+      description:
+        "Laser energy closes the tract from inside without large cuts or wounds.",
+    },
+    {
+      title: "Sphincter Preservation:",
+      description:
+        "There is no cutting of the sphincter muscle, which helps protect bowel control. This matters especially for women who have had childbirth-related pelvic floor strain.",
+    },
+    {
+      title: "Less Pain and Bleeding:",
+      description:
+        "Smaller wounds mean less post-procedure pain and bleeding.",
+    },
+    {
+      title: "Faster Recovery Time:",
+      description:
+        "Most patients return to routine activities sooner than after conventional surgery.",
+    },
+    {
+      title: "Same-Day Discharge Possible:",
+      description:
+        "In many suitable cases, laser fistula treatment can be done as a daycare procedure.",
+    },
+    {
+      title: "Better Comfort After Treatment:",
+      description:
+        "Simpler wound care and fewer restrictions make recovery easier to manage at home and at work.",
+    },
+  ],
+};
+
+const whyChooseData = {
+  heading: "Why Choose Chirag Hospitals for Fistula Treatment",
+  subheading:
+    "Bangalore’s Leading Hospital for Advanced Fistula Management and Surgery",
+  features: [
+    {
+      title: "30+ Years of Expertise in Fistula Treatment",
+      description:
+        "Dr. Rajasekhar M R and his experienced proctology team treat simple, complex and recurrent fistulas with a focus on complete healing and preserving bowel control.",
+    },
+    {
+      title: "Female Colorectal Specialists",
+      description:
+        "Women can consult experienced female surgeons, including Dr. Shreedevi KN and Dr. Jyotsna Vemulapalli, in a comfortable and respectful setting.",
+    },
+    {
+      title: "Advanced Laser Fistula Treatment",
+      description:
+        "Minimally invasive laser treatment is offered for suitable cases, helping reduce pain, tissue damage and recovery time.",
+    },
+    {
+      title: "Accurate Diagnosis and Tract Mapping",
+      description:
+        "Every patient is carefully examined, and imaging such as MRI is used when needed to map the tract. This helps the surgeon choose the right procedure and lowers the risk of recurrence.",
+    },
+    {
+      title: "Privacy-Focused, Personalised Care",
+      description:
+        "Treatment is planned around the type and complexity of the fistula, with complete privacy and clear guidance before, during and after the procedure.",
+    },
+    {
+      title: "Easy EMI and Transparent Pricing",
+      description:
+        "Flexible EMI options and clear pricing make fistula treatment more accessible, with proper guidance on cost, recovery and follow-up care.",
+    },
+  ],
+};
+
+const BannerData = {
+  heading: "Expert Fistula Treatment for Women at Chirag Hospitals",
+  buttonText: "Book Appointment",
+  imageSrc: "/schedulevisit.png",
+};
+
+const faqs = [
+  {
+    faqTitle: "Is fistula treatment safe for women?",
+    faqAnswer:
+      "Yes. Fistula treatment is safe for women and is planned according to each patient's health needs and the type of fistula.",
+  },
+  {
+    faqTitle: "Can women choose a female doctor for fistula treatment?",
+    faqAnswer:
+      "Yes. Women can consult experienced female colorectal specialists at Chirag Hospitals.",
+  },
+  {
+    faqTitle: "Can a fistula heal on its own?",
+    faqAnswer:
+      "No. A fistula rarely heals by itself. Medicines may control pain or infection for a short time, but the tract usually stays and the problem returns. Surgical treatment is generally needed for a permanent cure.",
+  },
+  {
+    faqTitle: "Is laser fistula treatment suitable for women?",
+    faqAnswer:
+      "Laser is a preferred option for many women because it causes less pain and does not cut the sphincter muscle. Suitability depends on the type and position of the fistula, which the surgeon confirms after examination.",
+  },
+  {
+    faqTitle: "Can a fistula develop after childbirth?",
+    faqAnswer:
+      "Yes. Injury or infection around the anal area during or after delivery can sometimes lead to an abscess and then a fistula. If you notice recurring boils or discharge after delivery, see a specialist.",
+  },
+  {
+    faqTitle: "Will fistula surgery affect bowel control?",
+    faqAnswer:
+      "Modern procedures such as laser, LIFT and seton techniques are designed to protect the sphincter muscles. An experienced colorectal surgeon plans the surgery to lower this risk.",
+  },
+  {
+    faqTitle: "How long does recovery take?",
+    faqAnswer:
+      "Recovery depends on the procedure and the complexity of the fistula. Many patients with laser treatment return to light daily activities within a few days, and your doctor will guide you on follow-up care.",
+  },
+  {
+    faqTitle: "How much does fistula treatment for women cost?",
+    faqAnswer:
+      "The cost depends on the procedure, the complexity of the fistula and your health condition. EMI options are available, and our advisors can guide you on exact costs.",
+  },
+];
+
+const testimonialSectionData = {
+  testimonials: [
+    {
+      // title: "Laser treatment for my dad's piles",
+      text: "Good hospitality and very best doctors Dr.Suchitra madam, Dr Rajasekhar sir and all staff are friendly and supportive, YouTube videos are very good, informative. Recovery is very fast for fistula. This is the no.1 hospital for fistula treatment with best quality treatment without recurrence, Im from Bagalkot and very happy about service",
+      name: "Laxman",
+      rating: 5,
+    },
+    {
+      // title: "Smooth and painless",
+      text: "Dr. Suchitra madam is very friendly and supportive, very best treatment for fistula in Bangalore. Thank you",
+      name: "Uppalapati",
+      rating: 5,
+    },
+    {
+      // title: "Colorectal Diseases",
+      text: "My wife gone through fistula surgery we are very satisfactied with doctors and staff. Hospital environment also very good especially nursing staff is extremely good dr. Rajashekar sir is very experienced person and also dr suchitra mam treatment is like our family members thank to chirag hospital.",
+      name: "Naresh",
+      rating: 5,
+    },
+    {
+      // title: "Admitted for my fistula surgery",
+      text: "Recently, I underwent surgery for a fistula at Chirag Global Hospitals. Having previously experienced recurrence after a surgery elsewhere, I was pleased with the results here. Dr. Sri Devi performed the surgery, and subsequent follow-ups by Dr. Suchitra were exceptional. Their clear explanations and effective medical procedures contributed to faster wound healing.",
+      name: "Sudhakar",
+      rating: 5,
+    },
+    {
+      // title: "Fistula Surgery",
+      text: "I recently had a wonderful experience at chirag Hospital in Bangalore. The staff was incredibly helpful and accommodating throughout my stay. I also had the pleasure of being treated by DR.Rajasekhar sir, who is an expert in piles and fistula treatment. He took the time to explain my condition and recommended a treatment plan that worked perfectly for me. I highly recommend chirag Hospital to anyone seeking quality medical care",
+      name: "Indu",
+      rating: 5,
+    },
+  ],
+  ctaText: "Google Reviews",
+  ctaLink:
+    "https://www.google.com/maps/place/Chirag+Global+Hospital/@12.9059178,77.6037368,17z/data=!4m8!3m7!1s0x3bae150e6550b135:0xa07798be317297a5!8m2!3d12.9059178!4d77.6037368!9m1!1b1!16s%2Fg%2F11q4j4m7pw?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D",
+};
+---
+
+<BaseLayout
+  title="Fistula Treatment for Women in Bangalore | Laser Fistula Surgery | Chirag Hospitals"
+  description="Safe, private fistula treatment for women in Bangalore. Consult female colorectal specialists for laser fistula treatment with less pain, sphincter preservation and faster recovery. EMI available."
+>
+<main>
+  <Header
+    PhoneNumber={"08065916415"}
+    mobilectatext={"Call Now"}
+    mobileNumberHeader={"tel:08065916415"}
+  />
+  <div class="w-full max-w-[1500px] mx-auto px-4 py-8">
+    {/* 2-Column Layout */}
+    <div class="grid grid-cols-1 lg:grid-cols-[70%_30%] gap-6">
+      {/* LEFT SIDE 70% */}
+      <div class="space-y-10">
+        <LadyHeroSection {...HeroData} />
+        <Number {...statsSectionData} />
+        <RisksOfDelayPediatric {...risksOfDelayData} />
+        <Doctors {...doctorsSectionData} />
+        <HospitalLocation locationsectionheading={defaultLocationHeading} />
+        <CostDepends
+          heading={treatmentCostDependsData.heading}
+          items={treatmentCostDependsData.items}
+          ctaText={treatmentCostDependsData.ctaText}
+        />
+        <InsurenceAdvisor {...insuranceAdvisorData} />
+        <HospitalComparisond {...InfoContent} />
+        <WhenConsult {...whenConsultData} />
+        <TreatmentOptions {...treatmentOptionsData} />
+        <WhyLaserBest {...whyLaserBestData} />
+        <WhyChoosePediatric {...whyChooseData} />
+        <CtaBanner {...BannerData} />
+        {faqs.length > 0 && (
+          <Faqs
+            className="md:!w-[95%] w-full mx-[unset]"
+            faqs={faqs.map((faq) => ({
+              faqquestion: faq.faqTitle,
+              faqanswer: faq.faqAnswer,
+            }))}
+          />
+        )}
+      </div>
+
+      {/* RIGHT SIDE 30% (Sticky Form) */}
+      <div class="relative">
+        {/* Desktop: sticky, Mobile: fixed bottom */}
+        <div class="hidden lg:block sticky top-24">
+          <Form reviewsData={testimonialSectionData} />
+        </div>
+        <div
+          class="block lg:hidden fixed bottom-0 left-0 w-full z-200 bg-transparent   px-4 py-1"
+          style={{ maxWidth: "1500px", margin: "0 auto" }}
+        >
+          <Form reviewsData={testimonialSectionData} />
+        </div>
+      </div>
+    </div>
+  </div>
+  <FooterComponent
+    footerdesc="About Chirag Global Hospitals"
+    extradesc="Providing trusted care with decades of experience in diagnosing and treating colorectal and digestive health conditions."
+    footernumber="08065916415"
+  />
+
+</main>
+</BaseLayout>
