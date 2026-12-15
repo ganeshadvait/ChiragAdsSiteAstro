@@ -18,7 +18,7 @@ export interface DoctorsDataType {
 const DoctorsData: DoctorsDataType = {
   Proctology: {
     "Dr. Rajasekhar": {
-      url: "/chiragheroimage.png",
+      url: "/chiragheroimage.webp",
       name: "Dr. Rajasekhar M R",
       qualification: "MBBS, MS General Surgeon",
       experience: "30+ years",
@@ -35,7 +35,7 @@ const DoctorsData: DoctorsDataType = {
       ],
     },
     "Dr. Shreedevi": {
-      url: "/doctorshreedeviimage.png",
+      url: "/doctorshreedeviimage.webp",
       name: "Dr. Shreedevi KN",
       qualification: "MBBS, MS, FSGE",
       experience: "12 years",

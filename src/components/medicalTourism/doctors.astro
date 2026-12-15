@@ -23,7 +23,7 @@ const doctors = [
     qualification: "MBBS, MS(Gen Surgery), FRCS(Edin)",
     role: "General Surgeon",
     experience: "28+ Years",
-    image: "/Dr. Padmanabh R Bhat.png",
+    image: "/Dr. Padmanabh R Bhat.webp",
   },
 ];
 ---
@@ -56,7 +56,7 @@ const doctors = [
           )}
 
           <div class="mx-auto mb-4 h-[110px] w-[110px] overflow-hidden rounded-full border-[3px] border-[#C8963E]/25 shadow-[0_4px_20px_rgba(11,79,90,0.15)]">
-            <img src={doctor.image} alt={doctor.name} class="h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src={doctor.image} alt={doctor.name} class="h-full w-full object-cover" />
           </div>
 
           <div class="text-xl font-bold text-[#625587]">{doctor.name}</div>

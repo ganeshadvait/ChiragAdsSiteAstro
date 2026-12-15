@@ -3,19 +3,20 @@
 import ConsultationForm from "./form.astro";
 ---
 
-<section data-mt-hero class="relative overflow-hidden px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20">
-  {/* Background video */}
-  {/* Mobile video */}
-  <video class="absolute inset-0 h-full w-full object-cover md:hidden" autoplay muted loop playsinline>
-    <source src="/benguluru india pointing mobile video.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
-  </video>
-
-  {/* Desktop video */}
-  <video class="absolute inset-0 hidden h-full w-full object-cover md:block" autoplay muted loop playsinline>
-    <source src="/benguluru reel pointing to india desktop.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
-  </video>
+<section data-mt-hero class="relative overflow-hidden bg-[#1f1a2e] px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20">
+  {/* Background video. No src in the HTML: the script below loads only the video that
+      matches the screen (mobile ~0.6 MB / desktop ~0.6 MB), and only after the page has
+      loaded, so it never delays the text, form and buttons. */}
+  <video
+    data-mt-bg-video
+    data-src-mobile="/bengaluru-hero-mobile.mp4"
+    data-src-desktop="/bengaluru-hero-desktop.mp4"
+    class="absolute inset-0 h-full w-full object-cover"
+    muted
+    loop
+    playsinline
+    preload="none"
+  ></video>
 
   {/* Dark overlay for readability */}
   <div class="absolute inset-0 bg-black/50"></div>
@@ -119,6 +120,19 @@ import ConsultationForm from "./form.astro";
 </section>
 
 <script>
+  // Load the background video after the page is ready, choosing one source by screen width.
+  const startBgVideo = () => {
+    document.querySelectorAll<HTMLVideoElement>("[data-mt-bg-video]").forEach((video) => {
+      const desktop = window.matchMedia("(min-width: 768px)").matches;
+      const src = desktop ? video.dataset.srcDesktop : video.dataset.srcMobile;
+      if (!src) return;
+      video.src = src;
+      video.play().catch(() => {});
+    });
+  };
+  if (document.readyState === "complete") startBgVideo();
+  else window.addEventListener("load", startBgVideo, { once: true });
+
   document.querySelectorAll<HTMLElement>("[data-mt-hero]").forEach((root) => {
     const popup = root.querySelector<HTMLElement>(":scope > [data-popup]")!;
     const panel = popup.querySelector<HTMLElement>("[data-popup-panel]")!;

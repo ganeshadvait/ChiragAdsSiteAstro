@@ -43,13 +43,13 @@ const whyPoints = [
       "Unlike multi-specialty chains, we focus 100% on proctology & colorectal care — giving you deeper expertise and better outcomes.",
   },
   {
-    icon: "/medicaltourism/Personalized, Not Assembly-Line Care.svg",
+    icon: "/medicaltourism/Personalized, Not Assembly-Line Care.webp",
     title: "Personalized, Not Assembly-Line Care",
     description:
       "Your senior doctor is also your treating specialist. Not an intern. Not a rotation. The same trusted face from consultation to discharge.",
   },
   {
-    icon: "/medicaltourism/End-to-End International Patient Support.svg",
+    icon: "/medicaltourism/End-to-End International Patient Support.webp",
     title: "End-to-End International Patient Support",
     description:
       "Medical visa guidance, airport pickup, accommodation, interpreter services, and post-treatment follow-up — all handled by our dedicated team.",
@@ -73,7 +73,7 @@ const whyPoints = [
         {whyPoints.map((point) => (
           <div class="flex items-start gap-4 rounded-xl border-l-[3px] border-[#C8963E] bg-[#FAF7F3] p-[18px]">
             <div class="text-2xl leading-none">
-              <img src={point.icon} alt="icon" class="w-10 h-10" />
+              <img loading="lazy" decoding="async" src={point.icon} alt="icon" class="w-10 h-10" />
             </div>
             <div>
               <h4 class="text-lg font-bold text-[#625587]">{point.title}</h4>
