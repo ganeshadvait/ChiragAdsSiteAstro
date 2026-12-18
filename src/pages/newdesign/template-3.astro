@@ -96,7 +96,7 @@ const btn = "inline-flex min-h-14 items-center justify-center gap-2.5 rounded-fu
       </div>
     </section>
 
-    {/* 4 DOCTORS */}
+    {/* DOCTORS */}
     <section class="py-20 md:py-28">
       <div class="mx-auto max-w-6xl px-4">
         <div class="text-center" data-reveal>
@@ -104,7 +104,7 @@ const btn = "inline-flex min-h-14 items-center justify-center gap-2.5 rounded-fu
           <h2 class="no-section-heading mt-4 text-3xl font-bold tracking-tight md:text-5xl">Senior colorectal surgeons</h2>
         </div>
       </div>
-      <ul class="mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] lg:grid lg:grid-cols-4 lg:overflow-visible" data-stagger="100">
+      <ul class="mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] lg:grid lg:max-w-4xl lg:grid-cols-3 lg:overflow-visible" data-stagger="100">
         {doctors.map((d) => (
           <li class="group w-[72%] shrink-0 snap-center overflow-hidden rounded-[2rem] bg-[#f5fbf9] ring-1 ring-[#0f2a26]/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#0e7f6b]/15 sm:w-[45%] lg:w-auto">
             <div class="relative flex h-64 items-end justify-center overflow-hidden bg-gradient-to-b from-[#dff5ef] to-[#f5fbf9]">

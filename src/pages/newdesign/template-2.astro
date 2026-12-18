@@ -116,14 +116,14 @@ const kicker = "inline-flex items-center gap-2 text-sm font-semibold text-[#5eea
       </div>
     </section>
 
-    {/* 4 DOCTORS */}
+    {/* DOCTORS */}
     <section class="relative py-20 md:py-28">
       <div class="mx-auto max-w-6xl px-4">
         <div data-reveal>
           <p class={kicker}><span class="h-px w-6 bg-[#5eead4]"></span>Specialists</p>
           <h2 class="no-section-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">Meet your surgeons</h2>
         </div>
-        <ul class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4" data-stagger="100">
+        <ul class="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-3 max-lg:[&>li:last-child]:col-span-2 max-lg:[&>li:last-child]:mx-auto max-lg:[&>li:last-child]:w-1/2" data-stagger="100">
           {doctors.map((d) => (
             <li class={`group overflow-hidden ${card}`} data-spot>
               <div class="relative flex h-48 items-end justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_100%,rgb(139_123_216/0.45),transparent_70%)] md:h-64">

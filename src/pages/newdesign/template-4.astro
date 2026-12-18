@@ -230,7 +230,7 @@ const trustBorders = [
           <p class={kicker}><Icon name="user" class="h-4 w-4" /> Your specialists</p>
           <h2 class={h2}>Meet your colorectal specialists</h2>
         </div>
-        <ul class={`${after} grid grid-cols-2 gap-x-5 gap-y-10 md:gap-x-6 lg:grid-cols-4`} data-stagger="110">
+        <ul class={`${after} mx-auto grid max-w-4xl grid-cols-2 gap-x-5 gap-y-10 md:gap-x-6 lg:grid-cols-3 max-lg:[&>li:last-child]:col-span-2 max-lg:[&>li:last-child]:mx-auto max-lg:[&>li:last-child]:w-1/2`} data-stagger="110">
           {doctors.map((d, i) => (
             <li class="group text-center">
               <div class={`mx-auto flex aspect-[4/5] w-[88%] items-end justify-center overflow-hidden rounded-3xl bg-gradient-to-b ${docBg[i % 4]}`}>
