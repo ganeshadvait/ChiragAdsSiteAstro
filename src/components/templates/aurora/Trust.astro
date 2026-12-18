@@ -1,0 +1,15 @@
+---
+// Numbers strip under the hero. Five equal cells, count-up on scroll.
+import Icon from "../Icon.astro";
+import { trustCr } from "../colorectal";
+import { glass } from "./ui";
+---
+
+<dl class={`grid grid-cols-2 gap-px overflow-hidden rounded-3xl md:grid-cols-5 ${glass}`} data-stagger="80">
+  {trustCr.map((t, i) => (
+    <div class:list={["flex items-center gap-3 bg-white/70 p-4 md:flex-col md:p-5 md:text-center", i === 4 && "col-span-2 md:col-span-1"]}>
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#efe8fd] to-[#fbe6f8] text-[#7966af]"><Icon name={t.icon} class="h-5 w-5" /></span>
+      <div><dt class="text-xl font-bold text-[#1b1530] md:text-2xl" data-count>{t.value}</dt><dd class="text-xs text-[#4b4560]">{t.label}</dd></div>
+    </div>
+  ))}
+</dl>

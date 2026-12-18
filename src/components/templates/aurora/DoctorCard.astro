@@ -1,0 +1,22 @@
+---
+// Doctor card with the cut-out photo. Same size and spacing everywhere.
+import { glass } from "./ui";
+
+interface Props {
+  d: { name: string; role: string; qualification: string; experience: string; cutout: string };
+}
+const { d } = Astro.props;
+---
+
+<li class="group flex flex-col overflow-hidden rounded-3xl bg-white border border-[#e6e0f3] shadow-[0_2px_12px_rgb(121_102_175/0.06)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-18px_rgb(121_102_175/0.45)]">
+  <div class="relative flex h-48 items-end justify-center overflow-hidden bg-gradient-to-br from-[#e4dbfb] via-[#f1eafd] to-[#fbe3f7] md:h-60">
+    <div class="absolute bottom-0 h-36 w-36 rounded-full bg-white/70 blur-2xl md:h-44 md:w-44" aria-hidden="true"></div>
+    <img src={d.cutout} alt={d.name} width="380" height="480" loading="lazy" decoding="async" class="relative h-[92%] w-auto object-contain object-bottom transition duration-500 group-hover:scale-105" />
+    <span class={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#625587] ${glass}`}>{d.experience}</span>
+  </div>
+  <div class="flex-1 p-4 md:p-6">
+    <h3 class="text-[15px] font-semibold text-[#1b1530] md:text-base">{d.name}</h3>
+    <p class="mt-1 text-xs leading-5 text-[#4b4560] md:text-sm">{d.role}</p>
+    <p class="mt-2 hidden text-xs font-medium text-[#625587] md:block">{d.qualification}</p>
+  </div>
+</li>

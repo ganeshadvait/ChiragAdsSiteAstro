@@ -1,0 +1,21 @@
+---
+// Hero shell shared by the Design 1 pages: bright brand glow (the only non-white background on the page), text left / visual right
+// (text first on mobile), and the numbers strip at the bottom of the same band.
+import Trust from "./Trust.astro";
+---
+
+<section class="relative isolate overflow-hidden bg-[#fbf9ff]">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="tpl-blob absolute -left-24 -top-24 h-[26rem] w-[26rem] rounded-full bg-[#cdbff7] opacity-70 blur-3xl"></div>
+    <div class="tpl-blob absolute -right-24 top-10 h-[30rem] w-[30rem] rounded-full bg-[#f5c6ef] opacity-60 blur-3xl [animation-delay:-6s]"></div>
+    <div class="tpl-blob absolute bottom-10 left-1/3 h-80 w-80 rounded-full bg-[#ffd89a] opacity-55 blur-3xl [animation-delay:-11s]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(#7966af_1px,transparent_1px)] [background-size:22px_22px] opacity-[0.08]"></div>
+  </div>
+  <div class="mx-auto max-w-6xl px-4 pb-14 pt-10 md:pb-20 md:pt-16">
+    <div class="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr]">
+      <div><slot name="text" /></div>
+      <div class="relative mx-auto w-full max-w-md md:max-w-lg"><slot name="visual" /></div>
+    </div>
+    <div class="mt-14 md:mt-16"><Trust /></div>
+  </div>
+</section>

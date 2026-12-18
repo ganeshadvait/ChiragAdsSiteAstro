@@ -952,6 +952,13 @@ p {
   color: #656378;
 }
 
+/* Ad landing templates (/newdesign/template-*): the rule above is unlayered, so it beats
+   every Tailwind colour class on a <p>. Inside .tpl, hand paragraph colour back to the
+   Tailwind layers (utility class if present, otherwise inherited from the parent). */
+.tpl p {
+  color: revert-layer;
+}
+
 /* Contact Us Section */
 .c_four {
   width: 36%;

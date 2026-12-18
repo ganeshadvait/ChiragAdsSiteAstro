@@ -1,0 +1,44 @@
+---
+// Cost & EMI card for the Design 1 colorectal pages (content only; the page wraps it in a Band).
+// Bright brand gradient, gold actions. No "starting from" price: cancer treatment cost
+// depends on stage and plan.
+import Icon from "./Icon.astro";
+import { crCost } from "./colorectal";
+import { toTel } from "@/constants/contact";
+import { brandGradient, btnGold, btnOnBrand } from "./aurora/ui";
+
+interface Props {
+  wa: string;
+  phone: string;
+}
+const { wa, phone } = Astro.props;
+---
+
+<div class={`relative isolate overflow-hidden rounded-3xl p-6 text-white md:p-12 ${brandGradient}`} data-reveal="zoom">
+  <div class="tpl-blob absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full bg-[#ab5fb1] opacity-60 blur-3xl" aria-hidden="true"></div>
+  <div class="tpl-blob absolute -bottom-24 left-10 -z-10 h-72 w-72 rounded-full bg-[#f3a8e9] opacity-45 blur-3xl [animation-delay:-8s]" aria-hidden="true"></div>
+  <div class="grid gap-8 md:grid-cols-2 md:gap-12">
+    <div>
+      <p class="inline-flex items-center gap-2 text-sm font-semibold text-[#ffe0a8]"><span class="h-1.5 w-6 rounded-full bg-[#F8B956]" aria-hidden="true"></span>Transparent pricing</p>
+      <h2 class="no-section-heading mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl">Know your cost before treatment starts.</h2>
+      <p class="mt-3 text-lg leading-8 text-white">Every plan is different, so we explain the cost, insurance and EMI options once a specialist has evaluated you. No surprises later.</p>
+      <ul class="mt-6 space-y-3">
+        {crCost.points.map((p) => <li class="flex items-center gap-3 font-medium"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20"><Icon name={p.icon} class="h-5 w-5" /></span>{p.text}</li>)}
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="cost-whatsapp" class={btnGold}><Icon name="whatsapp" class="h-5 w-5" /> Get my estimate</a>
+        <a href={toTel(phone)} data-cta="cost-call" class={btnOnBrand}><Icon name="phone" class="h-5 w-5" /> Talk to an advisor</a>
+      </div>
+    </div>
+    <div class="space-y-5">
+      <div class="rounded-2xl bg-white/15 p-6 ring-1 ring-white/25 backdrop-blur">
+        <h3 class="text-lg font-semibold">What decides your final cost</h3>
+        <ul class="mt-4 space-y-4">{crCost.factors.map((f) => <li><p class="font-semibold">{f.title}</p><p class="text-sm leading-6 text-white">{f.text}</p></li>)}</ul>
+      </div>
+      <div class="rounded-2xl bg-white/15 p-6 ring-1 ring-white/25 backdrop-blur">
+        <h3 class="text-lg font-semibold">Your estimate in 3 steps</h3>
+        <ol class="mt-4 space-y-4">{crCost.steps.map((s, i) => <li class="flex gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F8B956] text-sm font-bold text-[#1b1530]">{i + 1}</span><div><p class="font-semibold">{s.title}</p><p class="text-sm leading-6 text-white">{s.text}</p></div></li>)}</ol>
+      </div>
+    </div>
+  </div>
+</div>

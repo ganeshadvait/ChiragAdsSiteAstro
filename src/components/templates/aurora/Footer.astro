@@ -1,0 +1,78 @@
+---
+// Design 1 footer: solid deep brand purple (no glow).
+// Kept small on purpose: the final call-to-action and the sticky bar already carry the big
+// Call / WhatsApp buttons, so the footer is just reference info.
+//   Row 1: logo + one line about us | address + directions | phone + email.
+//   Row 2: quick links and copyright, then the medical disclaimer (expected by Google/Meta
+//   health-ad reviewers).
+// tone="plum": deep plum with white pill buttons and pink accents, for Design 4's pastel page.
+import Icon from "../Icon.astro";
+import { getPhoneForPath, toTel } from "@/constants/contact";
+import { facts, whatsappWith } from "../data";
+
+interface Props {
+  wa?: string;
+  /** "brand" (Design 1, gold accents) or "plum" (Design 4, plum gradient, pink accents). */
+  tone?: "brand" | "plum";
+}
+const phone = getPhoneForPath(Astro.url.pathname);
+const { wa = whatsappWith("Hi, I need help booking an appointment."), tone = "brand" } = Astro.props;
+const plum = tone === "plum";
+const t = plum
+  ? {
+      bg: "bg-gradient-to-br from-[#3a2c66] via-[#43306a] to-[#5a2f63]",
+      accent: "text-[#ffc2d8]",
+      accentHover: "hover:text-[#ffc2d8]",
+    }
+  : {
+      bg: "bg-[#2e2552]",
+      accent: "text-[#F8B956]",
+      accentHover: "hover:text-[#F8B956]",
+    };
+const year = new Date().getFullYear();
+const label = "text-xs font-semibold uppercase tracking-wider text-[#d9cdf7]";
+// Same links as the header menu.
+const links = [
+  { label: "Home", href: "#top" },
+  { label: "Doctors", href: "#doctors" },
+  { label: "Reviews", href: "#reviews" },
+  { label: "FAQs", href: "#faq" },
+];
+---
+
+<footer id="contact" class={`tpl scroll-mt-16 relative ${t.bg} text-white`}>
+  <div class="mx-auto max-w-6xl px-4 pb-28 pt-10 md:pb-8 md:pt-12">
+    <div class="grid gap-6 text-[15px] leading-6 md:grid-cols-[1.1fr_1.2fr_1fr] md:gap-10">
+      <div>
+        <span class="inline-block rounded-xl bg-white px-2.5 py-1.5"><img src="/logos/logo-t.png" alt="Chirag Global Hospitals" width="120" height="70" loading="lazy" class="h-8 w-auto" /></span>
+        <p class="mt-3 text-sm text-white/75"><span class={t.accent}>★</span> {facts.rating} from {facts.reviewCount} Google reviews · <span class="whitespace-nowrap">NABH accredited</span></p>
+      </div>
+      <div>
+        <p class={label}>Visit us</p>
+        <p class="mt-2 text-white/85">{facts.address}</p>
+        <a href={facts.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="footer-directions" class={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold ${t.accent} transition hover:gap-2.5`}>Get directions <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+      <div>
+        <p class={label}>Contact us</p>
+        <ul class="mt-0.5 text-white/85">
+          <li><a href={toTel(phone)} data-cta="footer-call" class="flex min-h-11 items-center gap-2.5 hover:text-white"><Icon name="phone" class={`h-4.5 w-4.5 shrink-0 ${t.accent}`} />{phone}</a></li>
+          <li><a href={wa} target="_blank" rel="noopener noreferrer" data-cta="footer-whatsapp" class="flex min-h-11 items-center gap-2.5 hover:text-white"><Icon name="whatsapp" class={`h-4.5 w-4.5 shrink-0 ${t.accent}`} />WhatsApp us</a></li>
+          <li><a href="mailto:info@chiragglobalhospitals.com" class="flex min-h-11 items-center gap-2.5 break-all hover:text-white"><Icon name="message" class={`h-4.5 w-4.5 shrink-0 ${t.accent}`} />info@chiragglobalhospitals.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-1 border-t border-white/10 pt-3 md:mt-8 md:flex-row md:items-center md:justify-between">
+      <nav aria-label="Footer">
+        <ul class="-ml-3 flex flex-wrap text-sm">
+          {links.map((l) => <li><a href={l.href} class={`inline-flex min-h-11 items-center px-3 text-white/80 transition ${t.accentHover}`}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <p class="text-sm text-white/65">© {year} Chirag Global Hospitals</p>
+    </div>
+    <p class="mt-3 max-w-3xl text-xs leading-5 text-white/60">
+      This page is for general information and does not replace a consultation. Treatment suitability, recovery time and
+      results vary from patient to patient and are confirmed by the doctor after examination.
+    </p>
+  </div>
+</footer>
