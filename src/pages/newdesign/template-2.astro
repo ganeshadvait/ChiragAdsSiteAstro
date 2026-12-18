@@ -1,0 +1,326 @@
+---
+// DESIGN 2 — "Midnight": dark premium. Glowing grid background, neon purple/teal accents,
+// cards with a light that follows the pointer, a spinning gradient border on the price card
+// and an alternating glowing timeline. Stands out in a dark-mode Instagram/Facebook feed.
+// All five designs share the same 14 sections, content and order (see data.ts).
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Motion from "@/components/templates/Motion.astro";
+import Icon from "@/components/templates/Icon.astro";
+import TplHeader from "@/components/templates/TplHeader.astro";
+import StickyCta from "@/components/templates/StickyCta.astro";
+import TplFaq from "@/components/templates/TplFaq.astro";
+import TplFooter from "@/components/templates/TplFooter.astro";
+import SymptomCheck from "@/components/templates/SymptomCheck.astro";
+import {
+  facts, hero, trust, benefits, doctors, journey, comparison, myths, reviews, cost, privacy, femaleDoctors, whatsappWith,
+} from "@/components/templates/data";
+import { getPhoneForPath, toTel } from "@/constants/contact";
+
+const phone = getPhoneForPath(Astro.url.pathname);
+const wa = whatsappWith("Hi, I saw your ad. I'd like to know about laser piles treatment.");
+const card = "rounded-3xl bg-white/[0.04] ring-1 ring-white/10 backdrop-blur";
+const grid = "bg-[linear-gradient(rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]";
+const kicker = "inline-flex items-center gap-2 text-sm font-semibold text-[#5eead4]";
+---
+
+<BaseLayout noindex title="Laser Piles Treatment in Bangalore | Design 2 | Chirag Hospitals" description="Laser piles treatment in Bengaluru: 30-minute procedure, home within 24 hours, back to routine in about 3 days. Chat on WhatsApp.">
+  <Motion />
+  <TplHeader tone="dark" />
+
+  <main class="tpl overflow-x-clip bg-[#0b0a14] text-white">
+    {/* 1 HERO */}
+    <section class="relative isolate">
+      <div class={`pointer-events-none absolute inset-0 -z-10 ${grid}`} aria-hidden="true"></div>
+      <div class="tpl-blob pointer-events-none absolute -left-32 top-0 -z-10 h-[30rem] w-[30rem] rounded-full bg-[#625587] opacity-40 blur-[120px]" aria-hidden="true"></div>
+      <div class="tpl-blob pointer-events-none absolute -right-32 bottom-0 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#17a388] opacity-30 blur-[120px] [animation-delay:-8s]" aria-hidden="true"></div>
+
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 md:grid-cols-2 md:pb-24 md:pt-16">
+        <div>
+          <p class="tpl-rise inline-flex items-center gap-2 rounded-full bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/85 ring-1 ring-white/15">
+            <Icon name="sparkles" class="h-3.5 w-3.5 text-[#F8B956]" /> {hero.eyebrow}
+          </p>
+          <h1 class="tpl-rise-t mt-5 text-balance text-[2.4rem] font-bold leading-[1.05] tracking-tight md:text-[3.5rem]" style="--d:80ms">
+            {hero.title.replace("30-year colorectal specialist", "")}<span class="tpl-gradtext" style="--c1:#c4b5fd;--c2:#5eead4"><span class="whitespace-nowrap">30-year</span> colorectal specialist</span>
+          </h1>
+          <p class="tpl-rise mt-5 max-w-xl text-lg leading-8 text-white/75" style="--d:160ms">{hero.subtitle}</p>
+          <ul class="tpl-rise mt-6 flex flex-wrap gap-2" style="--d:240ms">
+            {hero.bullets.map((b) => <li class="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-sm text-white/85 ring-1 ring-white/10"><Icon name="check" class="h-3.5 w-3.5 text-[#5eead4]" stroke={3} />{b}</li>)}
+          </ul>
+          <div class="tpl-rise mt-8 flex flex-col gap-3 sm:flex-row" style="--d:320ms">
+            <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp" class="tpl-shine tpl-pulse inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#17a388] to-[#2dd4b0] px-7 font-semibold text-[#0b0a14] shadow-[0_0_40px_rgb(45_212_176/0.35)] transition hover:-translate-y-0.5">
+              <Icon name="whatsapp" class="h-5 w-5" /> Chat on WhatsApp
+            </a>
+            <a href={toTel(phone)} data-cta="hero-call" class="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-white/5 px-7 font-semibold ring-1 ring-white/20 transition hover:bg-white/10">
+              <Icon name="phone" class="h-5 w-5" /> Call {phone}
+            </a>
+          </div>
+          <p class="tpl-rise mt-6 flex items-center gap-2 text-sm text-white/70" style="--d:400ms">
+            <span class="flex gap-0.5 text-[#F8B956]" role="img" aria-label="5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span>
+            {facts.rating} · {facts.reviewCount} Google reviews
+          </p>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-lg">
+          <div class="tpl-glow-border absolute inset-x-6 bottom-0 top-10 rounded-full opacity-80" style="--g1:#625587;--g2:#2dd4b0;--g3:#c4b5fd" aria-hidden="true">
+            <div class="h-full w-full rounded-full bg-[#100e1c]"></div>
+          </div>
+          <div class="absolute inset-x-12 bottom-0 top-16 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgb(139_123_216/0.45),transparent_65%)]" aria-hidden="true"></div>
+          <img src="/templates/team.webp" alt="Chirag Hospitals colorectal surgeons" width="886" height="719" fetchpriority="high" class="relative mx-auto w-full [mask-image:linear-gradient(to_bottom,#000_80%,transparent)]" />
+          <div class="tpl-float absolute left-0 top-12 rounded-2xl bg-[#15131f]/85 px-4 py-3 ring-1 ring-white/15 backdrop-blur">
+            <p class="text-2xl font-bold text-[#5eead4]">{facts.procedureTime}</p><p class="text-xs text-white/70">laser procedure</p>
+          </div>
+          <div class="tpl-float absolute bottom-16 right-0 rounded-2xl bg-[#15131f]/85 px-4 py-3 ring-1 ring-white/15 backdrop-blur" style="--d:-3s">
+            <p class="text-2xl font-bold text-[#c4b5fd]">{facts.discharge}</p><p class="text-xs text-white/70">to go home</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 2 TRUST STRIP */}
+    <section class="border-y border-white/10 bg-white/[0.02] py-5">
+      <div class="tpl-marquee" style="--dur:35s;--gap:3rem">
+        <ul class="tpl-track items-center">
+          {[...trust, ...trust].map((t, i) => (
+            <li class:list={["flex shrink-0 items-center gap-3", i >= trust.length && "tpl-dup"]} aria-hidden={i >= trust.length ? "true" : undefined}>
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#625587] to-[#17a388]"><Icon name={t.icon} class="h-5 w-5" /></span>
+              <span class="text-2xl font-bold">{t.value}</span><span class="text-sm text-white/70">{t.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {/* 3 WHY LASER */}
+    <section class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div class="max-w-2xl" data-reveal>
+        <p class={kicker}><span class="h-px w-6 bg-[#5eead4]"></span>Why laser</p>
+        <h2 class="no-section-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">Built for a fast, gentle recovery</h2>
+      </div>
+      <div class="mt-12 grid gap-4 md:grid-cols-4">
+        <div class={`relative flex min-h-64 flex-col justify-end overflow-hidden p-7 md:col-span-2 md:row-span-2 ${card}`} data-reveal="zoom" data-spot>
+          <div class="absolute right-6 top-6 flex h-28 w-28 items-center justify-center" aria-hidden="true">
+            <span class="absolute inset-0 animate-ping rounded-full bg-[#2dd4b0]/20 [animation-duration:2.5s]"></span>
+            <span class="absolute inset-4 rounded-full bg-[#2dd4b0]/20"></span>
+            <span class="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#2dd4b0] to-[#625587]"><Icon name="zap" class="h-7 w-7" /></span>
+          </div>
+          <p class="text-6xl font-bold tracking-tight md:text-7xl" data-count>{facts.procedureTime}</p>
+          <p class="mt-2 max-w-sm text-white/75">A short daycare laser procedure, with no large cuts and no stitches. Most patients go home within 24 hours.</p>
+        </div>
+        {benefits.map((b, i) => (
+          <article class={`group p-6 transition duration-300 hover:-translate-y-1 ${card}`} data-reveal style={`--d:${i * 90}ms`} data-spot>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-[#5eead4] ring-1 ring-white/10 transition group-hover:bg-[#2dd4b0] group-hover:text-[#0b0a14]"><Icon name={b.icon} class="h-5 w-5" /></span>
+            <h3 class="mt-5 font-semibold">{b.title}</h3>
+            <p class="mt-1 text-sm leading-6 text-white/70">{b.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {/* 4 DOCTORS */}
+    <section class="relative py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-4">
+        <div data-reveal>
+          <p class={kicker}><span class="h-px w-6 bg-[#5eead4]"></span>Specialists</p>
+          <h2 class="no-section-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">Meet your surgeons</h2>
+        </div>
+        <ul class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4" data-stagger="100">
+          {doctors.map((d) => (
+            <li class={`group overflow-hidden ${card}`} data-spot>
+              <div class="relative flex h-48 items-end justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_100%,rgb(139_123_216/0.45),transparent_70%)] md:h-64">
+                <img src={d.cutout} alt={d.name} width="380" height="480" loading="lazy" decoding="async" class="relative h-[92%] w-auto object-contain object-bottom transition duration-500 group-hover:scale-105" />
+                <span class="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-[#5eead4] ring-1 ring-white/15 backdrop-blur">{d.experience}</span>
+              </div>
+              <div class="border-t border-white/10 p-4 md:p-5">
+                <h3 class="text-[15px] font-semibold md:text-base">{d.name}</h3>
+                <p class="mt-1 text-xs leading-5 text-white/70 md:text-sm">{d.role}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {/* 5 JOURNEY */}
+    <section class="mx-auto max-w-5xl px-4 py-20 md:py-28">
+      <div class="text-center" data-reveal>
+        <p class={`${kicker} justify-center`}>Your journey</p>
+        <h2 class="no-section-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">Five simple steps</h2>
+      </div>
+      <ol class="relative mt-14" data-progress>
+        <span class="absolute bottom-0 left-5 top-0 w-px bg-white/10 md:left-1/2" aria-hidden="true"></span>
+        <span class="absolute bottom-0 left-5 top-0 w-px origin-top bg-gradient-to-b from-[#c4b5fd] via-[#2dd4b0] to-[#2dd4b0] shadow-[0_0_12px_#2dd4b0] md:left-1/2" style="transform:scaleY(var(--p,1))" aria-hidden="true"></span>
+        {journey.map((s, i) => (
+          <li class:list={["relative pb-10 pl-14 last:pb-0 md:w-1/2 md:pl-0", i % 2 ? "md:ml-auto md:pl-12" : "md:pr-12 md:text-right"]} data-reveal={i % 2 ? "right" : "left"}>
+            <span class:list={["absolute left-5 top-5 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-[#0b0a14] text-[#5eead4] ring-2 ring-[#2dd4b0]/60 shadow-[0_0_20px_rgb(45_212_176/0.35)]", i % 2 ? "md:left-0" : "md:left-auto md:right-0 md:translate-x-1/2"]}><Icon name={s.icon} class="h-4.5 w-4.5" /></span>
+            <div class={`p-5 ${card}`} data-spot>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#c4b5fd]">Step {i + 1} · {s.when}</p>
+              <h3 class="mt-1 text-lg font-semibold">{s.title}</h3>
+              <p class="mt-1 text-[15px] leading-6 text-white/70">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {/* 6 COMPARISON */}
+    <section class="mx-auto max-w-4xl px-4 py-20 md:py-28">
+      <h2 class="no-section-heading text-center text-3xl font-bold tracking-tight md:text-5xl" data-reveal>Laser vs conventional surgery</h2>
+      <div class={`mt-12 overflow-hidden ${card}`} data-reveal="zoom">
+        <table class="w-full text-left text-[15px]">
+          <caption class="sr-only">Laser treatment compared with conventional surgery for piles</caption>
+          <thead>
+            <tr class="border-b border-white/10">
+              <th scope="col" class="p-4 md:p-5"><span class="sr-only">Aspect</span></th>
+              <th scope="col" class="bg-gradient-to-b from-[#2dd4b0]/15 to-transparent p-4 text-[#5eead4] md:p-5"><span class="inline-flex items-center gap-1.5"><Icon name="sparkles" class="h-4 w-4" />Laser</span></th>
+              <th scope="col" class="p-4 text-white/70 md:p-5">Conventional</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            {comparison.map((r) => (
+              <tr class="transition hover:bg-white/[0.03]">
+                <th scope="row" class="p-4 text-sm font-medium text-white/70 md:p-5">{r.label}</th>
+                <td class="bg-[#2dd4b0]/[0.06] p-4 font-semibold md:p-5">{r.laser}</td>
+                <td class="p-4 text-white/70 md:p-5">{r.surgery}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-center text-xs text-white/70">The doctor decides which treatment suits your condition.</p>
+    </section>
+
+    {/* 7 MYTHS */}
+    <section class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div data-reveal>
+        <p class={kicker}><span class="h-px w-6 bg-[#5eead4]"></span>Myth vs fact</p>
+        <h2 class="no-section-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">Don't let myths delay treatment</h2>
+      </div>
+      <ul class="mt-12 grid gap-4 md:grid-cols-3" data-stagger="120">
+        {myths.map((m) => (
+          <li class={`p-6 ${card}`} data-spot>
+            <p class="text-sm text-white/70"><span class="mr-1 font-semibold text-[#fca5a5]">Myth:</span><span class="line-through decoration-[#fca5a5]/60">{m.myth}</span></p>
+            <div class="my-5 h-px bg-gradient-to-r from-[#2dd4b0]/60 to-transparent"></div>
+            <p class="flex gap-2 leading-7"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-[#5eead4]" stroke={3} /><span><span class="font-semibold text-[#5eead4]">Fact: </span>{m.fact}</span></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {/* 8 REVIEWS */}
+    <section class="overflow-hidden py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-4 text-center" data-reveal>
+        <p class="text-6xl font-bold tracking-tight md:text-7xl"><span data-count>{facts.rating}</span><span class="text-[#F8B956]">★</span></p>
+        <p class="mt-2 text-white/70">from {facts.reviewCount} Google reviews · <a href={facts.reviewsUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-[#5eead4] underline underline-offset-4">read them all</a></p>
+      </div>
+      <div class="tpl-marquee mt-12" style="--dur:55s;--gap:1.25rem">
+        <ul class="tpl-track">
+          {[...reviews, ...reviews].map((r, i) => (
+            <li class:list={["w-[300px] shrink-0 p-6 md:w-[400px]", card, i >= reviews.length && "tpl-dup"]} aria-hidden={i >= reviews.length ? "true" : undefined}>
+              <Icon name="quote" class="h-7 w-7 text-[#c4b5fd]/40" />
+              <blockquote class="mt-3 text-[15px] leading-7 text-white/85">“{r.quote}”</blockquote>
+              <p class="mt-5 text-sm font-semibold">{r.name} <span class="font-normal text-white/70">· Google review</span></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {/* 9 COST & EMI */}
+    <section class="mx-auto max-w-5xl px-4 py-20 md:py-28">
+      <div class="tpl-glow-border rounded-[2rem]" style="--g1:#625587;--g2:#2dd4b0;--g3:#F8B956" data-reveal="zoom">
+        <div class="grid gap-10 rounded-[2rem] bg-[#100e1c] p-7 md:grid-cols-2 md:p-12">
+          <div>
+            <p class={kicker}>Cost & EMI</p>
+            <p class="mt-6 text-sm text-white/70">Packages starting from</p>
+            <p class="tpl-gradtext text-6xl font-bold tracking-tight md:text-7xl" style="--c1:#F8B956;--c2:#fde68a"><span data-count>{facts.startingPrice}</span></p>
+            <ul class="mt-6 space-y-3">{cost.points.map((p, i) => <li class="flex items-center gap-3 text-white/90"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-[#F8B956] ring-1 ring-white/10"><Icon name={cost.pointIcons[i]} class="h-4.5 w-4.5" /></span>{p}</li>)}</ul>
+            <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="cost-whatsapp" class="tpl-shine mt-8 inline-flex min-h-14 items-center gap-2.5 rounded-2xl bg-[#F8B956] px-7 font-semibold text-[#0b0a14] transition hover:-translate-y-0.5"><Icon name="whatsapp" class="h-5 w-5" /> Get my exact cost</a>
+          </div>
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-semibold">What decides your final cost</h3>
+              <ul class="mt-3 space-y-3">{cost.factors.map((f) => <li class="border-l-2 border-[#625587] pl-4"><p class="font-medium">{f.title}</p><p class="text-sm text-white/70">{f.text}</p></li>)}</ul>
+            </div>
+            <div>
+              <h3 class="font-semibold">Your estimate in 3 steps</h3>
+              <ol class="mt-3 space-y-3">{cost.steps.map((s, i) => <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#625587] to-[#2dd4b0] text-xs font-bold">{i + 1}</span><div><p class="font-medium">{s.title}</p><p class="text-sm text-white/70">{s.text}</p></div></li>)}</ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 10 SYMPTOM CHECK */}
+    <section id="check" class="relative isolate px-4 py-20 md:py-28">
+      <div class={`pointer-events-none absolute inset-0 -z-10 ${grid}`} aria-hidden="true"></div>
+      <div class="text-center" data-reveal>
+        <p class={`${kicker} justify-center`}>Private self-check</p>
+        <h2 class="no-section-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">Do you need to see a doctor?</h2>
+        <p class="mx-auto mb-10 mt-3 max-w-xl text-white/70">Three taps. No names, no forms.</p>
+      </div>
+      <div class="text-[#14111f]" data-reveal="zoom"><SymptomCheck accent="#625587" cta="#17a388" cardClass="rounded-[2rem] bg-white shadow-[0_0_80px_rgb(139_123_216/0.25)]" /></div>
+    </section>
+
+    {/* 11 PRIVACY & FEMALE DOCTORS */}
+    <section class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div data-reveal>
+        <p class={kicker}><span class="h-px w-6 bg-[#5eead4]"></span>Privacy</p>
+        <h2 class="no-section-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">Your privacy is protected</h2>
+      </div>
+      <div class="mt-12 grid gap-4 md:grid-cols-4">
+        {privacy.map((p, i) => (
+          <article class={`p-6 ${card}`} data-reveal style={`--d:${i * 100}ms`} data-spot>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-[#c4b5fd] ring-1 ring-white/10"><Icon name={p.icon} class="h-5 w-5" /></span>
+            <h3 class="mt-5 font-semibold">{p.title}</h3>
+            <p class="mt-1 text-sm leading-6 text-white/70">{p.text}</p>
+          </article>
+        ))}
+        <div class="rounded-3xl bg-gradient-to-br from-[#625587] to-[#3b2f66] p-6 ring-1 ring-white/15" data-reveal="right">
+          <p class="font-semibold">Female specialists</p>
+          <ul class="mt-4 space-y-3">
+            {femaleDoctors.map((d) => (
+              <li class="flex items-center gap-3">
+                <img src={d.img} alt={d.name} width="250" height="250" loading="lazy" decoding="async" class="h-12 w-12 rounded-full bg-white object-cover object-top ring-2 ring-white/30" />
+                <div><p class="text-sm font-semibold">{d.name}</p><p class="text-xs text-white/80">{d.experience}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* 12 LOCATION */}
+    <section class="mx-auto max-w-6xl px-4 pb-20 md:pb-28">
+      <div class="relative overflow-hidden rounded-[2rem] ring-1 ring-white/10" data-reveal="zoom">
+        <img src="/chirag-map.webp" alt="Chirag Global Hospitals building in BTM 2nd Stage, Bengaluru" width="1600" height="1066" loading="lazy" decoding="async" class="h-[30rem] w-full object-cover md:h-[28rem]" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0a14] via-[#0b0a14]/60 to-transparent md:bg-gradient-to-r" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 p-6 md:inset-y-0 md:right-auto md:flex md:max-w-md md:flex-col md:justify-center md:p-12">
+          <p class={kicker}><Icon name="pin" class="h-4 w-4" />Location</p>
+          <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight">BTM 2nd Stage, Bengaluru</h2>
+          <p class="mt-2 text-sm leading-6 text-white/80">{facts.address}</p>
+          <a href={facts.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="location-directions" class="mt-5 inline-flex min-h-12 w-fit items-center gap-2 rounded-xl bg-white px-5 font-semibold text-[#0b0a14]"><Icon name="navigation" class="h-4 w-4" /> Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    {/* 13 FAQ */}
+    <div data-reveal><TplFaq tone="dark" accent="#5eead4" /></div>
+
+    {/* 14 FINAL CTA */}
+    <section class="relative isolate overflow-hidden px-4 py-20 text-center md:py-28">
+      <div class={`pointer-events-none absolute inset-0 -z-10 ${grid}`} aria-hidden="true"></div>
+      <div class="tpl-blob pointer-events-none absolute left-1/2 top-1/2 -z-10 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#625587] opacity-50 blur-[100px]" aria-hidden="true"></div>
+      <div data-reveal>
+        <h2 class="no-section-heading mx-auto max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Ready to be <span class="tpl-gradtext" style="--c1:#c4b5fd;--c2:#5eead4">piles-free?</span></h2>
+        <p class="mx-auto mt-4 max-w-xl text-white/75">Message us now. A specialist's team will guide you on the next step.</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="final-whatsapp" class="tpl-shine inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#17a388] to-[#2dd4b0] px-8 font-semibold text-[#0b0a14] shadow-[0_0_40px_rgb(45_212_176/0.35)]"><Icon name="whatsapp" class="h-5 w-5" /> Chat on WhatsApp</a>
+          <a href={toTel(phone)} data-cta="final-call" class="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-white/5 px-8 font-semibold ring-1 ring-white/20"><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <TplFooter />
+  <StickyCta whatsappHref={wa} />
+</BaseLayout>

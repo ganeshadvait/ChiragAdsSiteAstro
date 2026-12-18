@@ -1,0 +1,207 @@
+---
+// Design 1 ("Aurora", bright brand palette) for the doctor profile /doctors/proctology/dr-rajasekhar.
+// Content comes from src/data/doctorsdata.ts and the live profile page. Built on the Design 1 kit
+// (components/templates/aurora), the same as the colorectal pages. noindex/nofollow.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Motion from "@/components/templates/Motion.astro";
+import Icon from "@/components/templates/Icon.astro";
+import Header from "@/components/templates/aurora/Header.astro";
+import StickyCta from "@/components/templates/StickyCta.astro";
+import Footer from "@/components/templates/aurora/Footer.astro";
+import Hero from "@/components/templates/aurora/Hero.astro";
+import Band from "@/components/templates/aurora/Band.astro";
+import Head from "@/components/templates/aurora/Head.astro";
+import Faq from "@/components/templates/aurora/Faq.astro";
+import Location from "@/components/templates/aurora/Location.astro";
+import Reviews from "@/components/templates/aurora/Reviews.astro";
+import DoctorCard from "@/components/templates/aurora/DoctorCard.astro";
+import FinalCta from "@/components/templates/aurora/FinalCta.astro";
+import { card, cardHover, grid, iconTile, glass, btnPrimary, btnGhost, btnGold, btnOnBrand, linkArrow, brandGradient } from "@/components/templates/aurora/ui";
+import { facts, doctors, whatsappWith } from "@/components/templates/data";
+import DoctorsData from "@/data/doctorsdata";
+import { getPhoneForPath, toTel } from "@/constants/contact";
+
+const dr = DoctorsData.Proctology["Dr. Rajasekhar"];
+const phone = getPhoneForPath(Astro.url.pathname);
+const wa = whatsappWith("Hi, I'd like to book a consultation with Dr. Rajasekhar.");
+const team = doctors.slice(1);
+const highlightIcons = ["award", "stethoscope", "sparkles", "activity", "shield"];
+
+const conditions = [
+  { img: "/chiragpiles.png", label: "Piles" },
+  { img: "/analfistulachiragimg.webp", label: "Fistula" },
+  { img: "/chiraganalfissure.png", label: "Anal fissure" },
+  { img: "/pilonidalsinus.webp", label: "Pilonidal sinus" },
+  { img: "/rectal%20prolaps.webp", label: "Rectal prolapse" },
+  { img: "/proctitis.webp", label: "Proctitis" },
+];
+
+const steps = [
+  { title: "Call or WhatsApp", text: "Tell our team your symptoms and pick a time that suits you.", icon: "phone" },
+  { title: "Meet Dr. Rajasekhar", text: "A detailed, private consultation and examination at our BTM hospital.", icon: "stethoscope" },
+  { title: "Get a clear plan", text: "Diagnosis, treatment options and cost explained before you decide.", icon: "file" },
+];
+
+// Real Google reviews from the live profile page (shortened with "…" where long). Not all are
+// 5-star, so the strip shows a "Google review" tag instead of stars.
+const reviews = [
+  { name: "Neeraj Arora", quote: "Dr. Rajasekhar is such a gem of the hospital, 70% recovery happens just by talking and interacting with him. Overall it’s a good systemic and highly skilled hospital which takes care even the post surgery recovery… And the procedure is not really painful through laser." },
+  { name: "Abdul Khader", quote: "Dr. Rajasekhar and his staff are amazing. They are friendly, attentive, caring, patient and helpful… I would highly recommend Chirag hospital for piles laser treatment." },
+  { name: "Reddeeswar Naidu", quote: "Dr. Rajashekar sir provides detailed consultation and report your condition very well… he advised me for a conservative management for treatment of piles. That means i do not require surgery for piles… I completely recovered in a weeks’ time." },
+  { name: "Malleswari Subhrmanyam", quote: "Considering his age 78 years we all were worried… Dr. Rajasekhar checked and informed us that he can treat without doing any surgery. It took some time of 10 days to recover but he is doing good now." },
+  { name: "Anji Yadav", quote: "He makes the patient and family feel so comfortable despite of the complex situation… The best part of Chirag hospital is that they will not push the patient to get surgery." },
+];
+
+const faqs = [
+  { q: "What are piles?", a: "Piles are swollen veins in the anal area that may cause pain, itching, or bleeding." },
+  { q: "How do I know if I have piles?", a: "Common signs include bleeding during bowel movements, a lump near the anus, pain, or irritation." },
+  { q: "Do all piles need surgery?", a: "No. Early-stage piles can often be treated with medicines, fibre, ointments, and sitz baths." },
+  { q: "What is laser treatment for piles?", a: "Laser treatment is a minimally invasive procedure that seals the swollen veins with controlled laser energy, with no major cuts or stitches." },
+  { q: "Is laser treatment painful?", a: "Most patients experience minimal discomfort compared to traditional surgery." },
+  { q: "How long does the procedure take?", a: "Usually around 20–30 minutes, depending on the case." },
+];
+
+// Bands alternate white / lavender in this order.
+const order = ["conditions", "highlights", "reviews", "book", "team", "location", "faq", "cta"];
+const tone = (key: string) => (order.indexOf(key) % 2 === 0 ? "white" : "tint") as "white" | "tint";
+---
+
+<BaseLayout noindex title="Dr. Rajasekhar M R, Colorectal Surgeon in Bangalore | Design 1 | Chirag Hospitals" description="Dr. Rajasekhar M R, Chairman and Chief Colorectal Surgeon at Chirag Global Hospitals, Bangalore. 30+ years treating piles, fistula, fissure and other colorectal conditions.">
+  <Motion />
+  <Header wa={wa} />
+
+  <main class="tpl overflow-x-clip bg-white text-[#1b1530]">
+    <Hero>
+      <Fragment slot="text">
+        <p class={`tpl-rise inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#625587] ${glass}`}>
+          <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ab5fb1] opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-[#ab5fb1]"></span></span>
+          Colorectal surgeon · Bengaluru
+        </p>
+        <h1 class="tpl-rise-t mt-5 text-[2.4rem] font-bold leading-[1.08] tracking-tight md:text-[3.3rem]" style="--d:80ms">
+          <span class="tpl-gradtext" style="--c1:#68559e;--c2:#ab5fb1">{dr.name}</span>
+        </h1>
+        <p class="tpl-rise mt-3 text-lg font-semibold text-[#4b4560]" style="--d:120ms">{dr.designation}</p>
+        <ul class="tpl-rise mt-4 flex flex-wrap gap-2 text-xs font-semibold" style="--d:160ms">
+          <li class="rounded-full bg-[#ece5fc] px-3 py-1.5 text-[#4f4470]">{dr.qualification}</li>
+          <li class="rounded-full bg-[#fdf0d9] px-3 py-1.5 text-[#7a4f00]">{dr.experience} experience</li>
+          <li class="rounded-full bg-[#fbe6f8] px-3 py-1.5 text-[#7d3b83]">Laser & minimally invasive</li>
+        </ul>
+        <p class="tpl-rise mt-5 max-w-xl text-lg leading-8 text-[#4b4560]" style="--d:220ms">{dr.description}</p>
+        <div class="tpl-rise mt-8 flex flex-col gap-3 sm:flex-row" style="--d:300ms">
+          <a href={toTel(phone)} data-cta="hero-call" class={btnPrimary}><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp" class={btnGhost}><Icon name="whatsapp" class="h-5 w-5 text-[#17a388]" /> Book on WhatsApp</a>
+        </div>
+      </Fragment>
+      <Fragment slot="visual">
+        <div class={`absolute inset-x-4 bottom-0 top-8 rounded-3xl shadow-2xl shadow-[#7966af]/35 ${brandGradient}`} aria-hidden="true"></div>
+        <div class="absolute inset-x-4 bottom-0 top-8 rounded-3xl bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.4),transparent_55%)]" aria-hidden="true"></div>
+        <img src={doctors[0].cutout} alt={dr.name} width="474" height="524" fetchpriority="high" class="relative mx-auto w-[86%]" />
+        <div class={`tpl-float absolute -left-2 top-16 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 md:-left-8 ${glass}`}>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7966af] to-[#ab5fb1] text-white"><Icon name="award" class="h-4.5 w-4.5" /></span>
+          <span class="text-sm leading-tight"><strong class="block">{facts.years} years</strong><span class="text-xs text-[#4b4560]">colorectal surgery</span></span>
+        </div>
+        <div class={`tpl-float absolute -right-2 top-1/2 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 md:-right-8 ${glass}`} style="--d:-2s">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F8B956] text-[#1b1530]"><Icon name="star" class="h-4.5 w-4.5" /></span>
+          <span class="text-sm leading-tight"><strong class="block">{facts.rating} rating</strong><span class="text-xs text-[#4b4560]">{facts.reviewCount} reviews</span></span>
+        </div>
+        <div class={`absolute inset-x-8 -bottom-6 rounded-2xl px-4 py-3 text-center ${glass} bg-white/90`}>
+          <p class="font-bold">Chirag Global Hospitals</p>
+          <p class="text-xs text-[#4b4560]">BTM 2nd Stage, Bengaluru</p>
+        </div>
+      </Fragment>
+    </Hero>
+
+    {/* CONDITIONS */}
+    <Band tone={tone("conditions")}>
+      <Head kicker="Areas of expertise" title="Conditions Dr. Rajasekhar treats" />
+      <ul class={`${grid} grid-cols-2 sm:grid-cols-3 lg:grid-cols-6`} data-stagger="70">
+        {conditions.map((c) => (
+          <li class={`group flex flex-col items-center text-center ${card} ${cardHover}`}>
+            <img src={c.img} alt="" width="80" height="80" loading="lazy" decoding="async" class="h-16 w-16 transition duration-500 group-hover:scale-110 md:h-20 md:w-20" />
+            <p class="mt-4 font-semibold">{c.label}</p>
+          </li>
+        ))}
+      </ul>
+    </Band>
+
+    {/* WHY PATIENTS CHOOSE HIM */}
+    <Band tone={tone("highlights")}>
+      <Head kicker="Why patients choose him" title="Experience you can feel in the first consultation" />
+      <ul class={`${grid} sm:grid-cols-2 lg:grid-cols-3`} data-stagger="90">
+        {(dr.highlights ?? []).map((h, i) => (
+          <li class={`group ${card} ${cardHover}`}>
+            <span class={`${iconTile} transition duration-300 group-hover:rotate-6 group-hover:scale-110`}><Icon name={highlightIcons[i] ?? "check"} class="h-6 w-6" /></span>
+            <p class="mt-5 text-lg font-semibold leading-snug">{h}</p>
+          </li>
+        ))}
+        <li class={`relative isolate flex flex-col justify-between overflow-hidden rounded-3xl p-6 text-white md:p-7 ${brandGradient}`}>
+          <div class="tpl-blob absolute -bottom-16 -right-16 -z-10 h-48 w-48 rounded-full bg-[#f3a8e9]/45 blur-3xl" aria-hidden="true"></div>
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20"><Icon name="heart" class="h-6 w-6" /></span>
+          <div class="mt-5">
+            <p class="text-lg font-semibold leading-snug">Treatment without surgery, when possible</p>
+            <p class="mt-2 text-[15px] leading-6">Patients often mention that he recommends medicines and care first, and surgery only when it is really needed.</p>
+          </div>
+        </li>
+      </ul>
+    </Band>
+
+    {/* REVIEWS */}
+    <Band tone={tone("reviews")} id="reviews">
+      <Head kicker="Patient stories" title="What patients say about Dr. Rajasekhar">
+        <a slot="action" href={facts.reviewsUrl} target="_blank" rel="noopener noreferrer" class={linkArrow}>Read all on Google <Icon name="arrow" class="h-4 w-4" /></a>
+      </Head>
+      <Reviews slot="bleed" reviews={reviews} stars={false} />
+    </Band>
+
+    {/* HOW TO BOOK */}
+    <Band tone={tone("book")}>
+      <div class={`relative isolate overflow-hidden rounded-3xl p-6 text-white md:p-12 ${brandGradient}`} data-reveal="zoom">
+        <div class="tpl-blob absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full bg-[#ab5fb1] opacity-60 blur-3xl" aria-hidden="true"></div>
+        <div class="tpl-blob absolute -bottom-24 left-10 -z-10 h-72 w-72 rounded-full bg-[#f3a8e9] opacity-45 blur-3xl [animation-delay:-8s]" aria-hidden="true"></div>
+        <p class="inline-flex items-center gap-2 text-sm font-semibold text-[#ffe0a8]"><span class="h-1.5 w-6 rounded-full bg-[#F8B956]" aria-hidden="true"></span>Book a consultation</p>
+        <h2 class="no-section-heading mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl">See Dr. Rajasekhar in 3 easy steps</h2>
+        <ol class="mt-8 grid gap-5 md:grid-cols-3 md:gap-6">
+          {steps.map((s, i) => (
+            <li class="rounded-2xl bg-white/15 p-6 ring-1 ring-white/25 backdrop-blur">
+              <div class="flex items-center gap-3">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8B956] text-sm font-bold text-[#1b1530]">{i + 1}</span>
+                <Icon name={s.icon} class="h-5 w-5" />
+              </div>
+              <p class="mt-4 text-lg font-semibold">{s.title}</p>
+              <p class="mt-2 text-[15px] leading-6">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={toTel(phone)} data-cta="book-call" class={btnGold}><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="book-whatsapp" class={btnOnBrand}><Icon name="whatsapp" class="h-5 w-5" /> Ask on WhatsApp</a>
+        </div>
+      </div>
+    </Band>
+
+    {/* REST OF THE TEAM */}
+    <Band tone={tone("team")} id="doctors">
+      <Head kicker="The team around him" title="More specialists, including female doctors" />
+      <ul class={`${grid} grid-cols-2 lg:grid-cols-3 [&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1`} data-stagger="100">
+        {team.map((d) => <DoctorCard d={d} />)}
+      </ul>
+    </Band>
+
+    {/* LOCATION */}
+    <Band tone={tone("location")}>
+      <Head kicker="Visit us" title="Where Dr. Rajasekhar consults" />
+      <div class="mt-10 md:mt-12"><Location /></div>
+    </Band>
+
+    {/* FAQ */}
+    <Band tone={tone("faq")} id="faq"><Faq items={faqs} wa={wa} /></Band>
+
+    {/* FINAL CTA */}
+    <Band tone={tone("cta")}>
+      <FinalCta title="Book your consultation with Dr. Rajasekhar" text="Experienced colorectal care, modern laser treatment and a clear plan before you decide." phone={phone} wa={wa} />
+    </Band>
+  </main>
+
+  <Footer wa={wa} />
+  <StickyCta whatsappHref={wa} />
+</BaseLayout>

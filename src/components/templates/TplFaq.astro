@@ -1,0 +1,43 @@
+---
+// FAQ built on native <details>/<summary>: keyboard and screen-reader accessible,
+// works without JavaScript, and the answer is never cut off (no max-height tricks).
+// Opening/closing animates smoothly in browsers that support ::details-content (see Motion.astro).
+import { faqs as defaultFaqs } from "./data";
+
+interface Props {
+  heading?: string;
+  items?: { q: string; a: string }[];
+  /** Colour of the open-state accent. */
+  accent?: string;
+  /** "dark" for templates on a dark background. */
+  tone?: "light" | "dark";
+  /** Extra classes for the heading (e.g. a serif font). */
+  headingClass?: string;
+}
+const { heading = "Questions patients ask us", items = defaultFaqs, accent = "#625587", tone = "light", headingClass = "" } = Astro.props;
+const dark = tone === "dark";
+---
+
+<section class="mx-auto max-w-3xl px-4 py-16 md:py-24" aria-labelledby="tpl-faq-heading">
+  <h2 id="tpl-faq-heading" class:list={["no-section-heading", "text-center text-3xl font-bold tracking-tight md:text-4xl", dark ? "text-white" : "text-[#1f1a2e]", headingClass]}>{heading}</h2>
+  <div class="mt-10 space-y-3">
+    {items.map((item, i) => (
+      <details
+        class:list={[
+          "group rounded-2xl px-5 py-1 transition-colors md:px-6",
+          dark ? "bg-white/[0.04] ring-1 ring-white/10 open:bg-white/[0.07]" : "bg-white ring-1 ring-black/[0.07] open:shadow-lg open:shadow-black/5",
+        ]}
+        open={i === 0}
+      >
+        <summary class:list={["flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-base font-semibold [&::-webkit-details-marker]:hidden", dark ? "text-white" : "text-[#1f1a2e]"]}>
+          {item.q}
+          <span
+            class:list={["flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg leading-none transition duration-300 group-open:rotate-45", dark ? "bg-white/10" : "bg-black/[0.04]"]}
+            style={`color:${accent}`}
+            aria-hidden="true">+</span>
+        </summary>
+        <p class:list={["pb-5 pr-8 text-[15px] leading-7", dark ? "text-white/75" : "text-gray-600"]}>{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

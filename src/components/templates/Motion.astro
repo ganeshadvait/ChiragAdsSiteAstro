@@ -1,0 +1,208 @@
+---
+// Shared motion system for the /newdesign templates. Place once, first thing inside <BaseLayout>.
+//
+//   data-reveal[="left|right|zoom|blur|wipe"]  fade/slide in when scrolled into view
+//   data-stagger[="90"]                         reveal the element's children one after another
+//   data-count                                  count the number in the text up from 0 (text only, no child tags)
+//   data-progress                               sets --p (0→1) as the element scrolls through the screen
+//   data-spot                                   soft light that follows the pointer (desktop hover)
+//   .tpl-rise / .tpl-rise-t                     entrance on page load (-t = movement only, keeps LCP fast)
+//   .tpl-marquee > .tpl-track                   endless sideways scroll (duplicate the items, mark copies .tpl-dup)
+//   .tpl-float, .tpl-blob, .tpl-shine, .tpl-pulse, .tpl-glow-border, .tpl-gradtext
+//
+// Accessibility & safety: everything is off for "reduce motion" users; content is only ever
+// hidden after this script has run (html.tpl-motion), so nothing disappears if JS fails.
+---
+
+<script is:inline>
+  (() => {
+    const d = document.documentElement;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    d.classList.add("tpl-motion");
+
+    const count = (el) => {
+      const txt = el.textContent;
+      const m = txt.match(/\d[\d,]*(\.\d+)?/);
+      if (!m) return;
+      const raw = m[0];
+      const target = parseFloat(raw.replace(/,/g, ""));
+      const dec = (raw.split(".")[1] || "").length;
+      const comma = raw.includes(",");
+      const t0 = performance.now();
+      const fmt = (v) => txt.replace(raw, comma ? v.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec));
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / 1800);
+        el.textContent = k < 1 ? fmt(target * (1 - Math.pow(2, -10 * k))) : txt;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      try {
+        document.querySelectorAll("[data-stagger]").forEach((p) => {
+          const step = +p.dataset.stagger || 90;
+          [...p.children].forEach((c, i) => {
+            if (!c.hasAttribute("data-reveal")) c.setAttribute("data-reveal", "");
+            c.style.setProperty("--d", i * step + "ms");
+          });
+        });
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              // Reveal on entry, and also anything already scrolled past (fast flings, jump links).
+              if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+              const el = e.target;
+              el.classList.add("is-in");
+              if (el.hasAttribute("data-count")) count(el);
+              if (el.hasAttribute("data-reveal")) setTimeout(() => el.classList.add("is-done"), (parseFloat(el.style.getPropertyValue("--d")) || 0) + 1300);
+              io.unobserve(e.target);
+            }),
+          { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+        );
+        document.querySelectorAll("[data-reveal],[data-count]").forEach((el) => io.observe(el));
+
+        const bars = document.querySelectorAll("[data-progress]");
+        if (bars.length) {
+          let busy = false;
+          const upd = () => {
+            const vh = innerHeight;
+            bars.forEach((w) => {
+              const r = w.getBoundingClientRect();
+              w.style.setProperty("--p", Math.min(1, Math.max(0, (vh * 0.65 - r.top) / r.height)).toFixed(3));
+            });
+            busy = false;
+          };
+          addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(upd); } }, { passive: true });
+          upd();
+        }
+
+        document.querySelectorAll("[data-spot]").forEach((el) =>
+          el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty("--mx", e.clientX - r.left + "px");
+            el.style.setProperty("--my", e.clientY - r.top + "px");
+          }),
+        );
+      } catch (err) {
+        d.classList.remove("tpl-motion");
+      }
+    };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+  })();
+</script>
+
+<style is:global>
+  @property --tpl-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+  .tpl { interpolate-size: allow-keywords; --tpl-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+  @media (prefers-reduced-motion: no-preference) { html:has(main.tpl) { scroll-behavior: smooth; } }
+
+  /* One smooth timing for every hover/focus transition in the templates */
+  .tpl :where(.transition, .transition-all, .transition-colors, .transition-transform) { transition-duration: 0.45s; transition-timing-function: var(--tpl-ease); }
+  .tpl :where(img.transition) { transition-duration: 0.9s; }
+  .tpl [data-progress] > [style*="--p"] { transition: transform 0.25s ease-out; }
+  .tpl section[id] { scroll-margin-top: 84px; }
+
+  /* Scroll reveal (only once the script is running) */
+  html.tpl-motion [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 1s var(--tpl-ease) var(--d, 0ms),
+      transform 1.2s var(--tpl-ease) var(--d, 0ms),
+      filter 1s var(--tpl-ease) var(--d, 0ms),
+      clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms);
+  }
+  html.tpl-motion [data-reveal="left"] { transform: translate3d(-28px, 0, 0); }
+  html.tpl-motion [data-reveal="right"] { transform: translate3d(28px, 0, 0); }
+  html.tpl-motion [data-reveal="zoom"] { transform: scale(0.96); }
+  html.tpl-motion [data-reveal="blur"] { filter: blur(10px); transform: translate3d(0, 12px, 0); }
+  html.tpl-motion [data-reveal="wipe"] { opacity: 1; transform: none; clip-path: inset(0 100% 0 0 round 2rem); }
+  html.tpl-motion [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+  /* Only the wipe uses a clip; it is dropped once the reveal ends, because any clip-path left
+     on an element cuts its shadow off square and shows a tinted box behind rounded corners. */
+  html.tpl-motion [data-reveal="wipe"].is-in { clip-path: inset(0 0 0 0 round 2rem); }
+  html.tpl-motion [data-reveal="wipe"].is-done { clip-path: none; }
+  /* Once revealed, hover effects respond immediately (no stagger delay) and smoothly */
+  html.tpl-motion [data-reveal].is-done {
+    transition: transform 0.45s var(--tpl-ease), translate 0.45s var(--tpl-ease), scale 0.45s var(--tpl-ease), rotate 0.45s var(--tpl-ease), box-shadow 0.45s var(--tpl-ease), background-color 0.45s var(--tpl-ease), color 0.45s var(--tpl-ease), opacity 0.45s var(--tpl-ease);
+  }
+
+  /* Page-load entrance */
+  .tpl-rise { animation: tpl-rise 1.1s var(--tpl-ease) both; animation-delay: var(--d, 0ms); }
+  .tpl-rise-t { animation: tpl-rise-t 1.1s var(--tpl-ease) both; animation-delay: var(--d, 0ms); }
+  @keyframes tpl-rise { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
+  @keyframes tpl-rise-t { from { transform: translate3d(0, 20px, 0); } }
+
+  /* Endless marquee */
+  .tpl-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .tpl-track { display: flex; width: max-content; animation: tpl-marquee var(--dur, 45s) linear infinite; }
+  .tpl-track > * { margin-right: var(--gap, 1rem); }
+  .tpl-marquee:hover .tpl-track, .tpl-marquee:focus-within .tpl-track { animation-play-state: paused; }
+  .tpl-marquee.rev .tpl-track { animation-direction: reverse; }
+  @keyframes tpl-marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+  /* Ambient motion */
+  .tpl-float { animation: tpl-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes tpl-float { 50% { transform: translate3d(0, -10px, 0); } }
+  .tpl-blob { animation: tpl-blob 16s ease-in-out infinite alternate; }
+  @keyframes tpl-blob {
+    33% { transform: translate3d(30px, -40px, 0) scale(1.1) rotate(20deg); border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+    66% { transform: translate3d(-25px, 20px, 0) scale(0.95) rotate(-10deg); border-radius: 60% 40% 35% 65% / 55% 35% 65% 45%; }
+  }
+  .tpl-morph { border-radius: 62% 38% 46% 54% / 56% 42% 58% 44%; animation: tpl-morph 14s ease-in-out infinite; }
+  @keyframes tpl-morph {
+    33% { border-radius: 40% 60% 58% 42% / 44% 58% 42% 56%; }
+    66% { border-radius: 54% 46% 38% 62% / 62% 38% 62% 38%; }
+  }
+  .tpl-shine { position: relative; overflow: hidden; isolation: isolate; }
+  .tpl-shine::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%); animation: tpl-shine 4.5s ease-in-out infinite 1.5s;
+  }
+  @keyframes tpl-shine { 30%, 100% { transform: translateX(120%); } }
+  .tpl-pulse { animation: tpl-pulse 2.4s ease-out infinite; }
+  @keyframes tpl-pulse { 0% { box-shadow: 0 0 0 0 var(--pulse, rgb(23 163 136 / 0.5)); } 100% { box-shadow: 0 0 0 16px transparent; } }
+
+  .tpl-glow-border { position: relative; isolation: isolate; }
+  .tpl-glow-border::before {
+    content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit;
+    background: conic-gradient(from var(--tpl-ang), var(--g1, #625587), var(--g2, #17a388), var(--g3, #f8b956), var(--g1, #625587));
+    animation: tpl-spin 6s linear infinite;
+  }
+  @keyframes tpl-spin { to { --tpl-ang: 360deg; } }
+
+  .tpl-gradtext {
+    background: linear-gradient(90deg, var(--c1, #625587), var(--c2, #17a388), var(--c1, #625587));
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: tpl-grad 6s linear infinite;
+  }
+  @keyframes tpl-grad { to { background-position: 200% center; } }
+
+  /* Pointer spotlight */
+  [data-spot] { position: relative; isolation: isolate; }
+  [data-spot]::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), var(--spot, rgb(139 120 210 / 0.22)), transparent 65%);
+  }
+  [data-spot]:hover::before { opacity: 1; }
+
+  /* Smooth FAQ open/close where supported */
+  .tpl details::details-content { block-size: 0; overflow-y: clip; transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete; }
+  .tpl details[open]::details-content { block-size: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tpl *, .tpl *::before, .tpl *::after { animation: none !important; transition: none !important; }
+    .tpl-marquee { overflow-x: auto; mask-image: none; }
+    .tpl-dup { display: none !important; }
+  }
+
+  /* Language button: a compact globe above the mobile action bar, so it never covers content */
+  body:has(main.tpl) [data-lang-switcher] { left: auto; right: 16px; bottom: 92px; }
+  @media (min-width: 768px) { body:has(main.tpl) [data-lang-switcher] { bottom: 24px; right: 24px; } }
+  body:has(main.tpl) [data-lang-label], body:has(main.tpl) [data-lang-toggle] > span:last-child { display: none; }
+  body:has(main.tpl) [data-lang-toggle] { padding: 11px; gap: 0; }
+  body:has(main.tpl) [data-lang-panel] { left: auto; right: 0; }
+</style>

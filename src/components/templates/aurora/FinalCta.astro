@@ -1,0 +1,25 @@
+---
+// Closing call to action: bright brand gradient card in the shared container.
+import Icon from "../Icon.astro";
+import { toTel } from "@/constants/contact";
+import { brandGradient, btnOnBrand } from "./ui";
+
+interface Props {
+  title: string;
+  text: string;
+  phone: string;
+  wa: string;
+}
+const { title, text, phone, wa } = Astro.props;
+---
+
+<div class={`relative isolate overflow-hidden rounded-3xl px-6 py-14 text-center text-white md:px-12 md:py-16 ${brandGradient}`} data-reveal="zoom">
+  <div class="tpl-blob absolute -left-16 -top-16 -z-10 h-72 w-72 rounded-full bg-[#b9a6ff]/40 blur-2xl" aria-hidden="true"></div>
+  <div class="tpl-blob absolute -bottom-20 -right-10 -z-10 h-80 w-80 rounded-full bg-[#f3a8e9]/45 blur-3xl [animation-delay:-7s]" aria-hidden="true"></div>
+  <h2 class="no-section-heading mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-tight md:text-5xl text-balance">{title}</h2>
+  <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-white">{text}</p>
+  <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+    <a href={toTel(phone)} data-cta="final-call" class="tpl-shine inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#F8B956] px-7 font-semibold text-[#1b1530] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#ffc56a]"><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+    <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="final-whatsapp" class={btnOnBrand}><Icon name="whatsapp" class="h-5 w-5" /> WhatsApp us</a>
+  </div>
+</div>

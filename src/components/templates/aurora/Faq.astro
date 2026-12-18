@@ -1,0 +1,33 @@
+---
+// FAQ for the Design 1 pages: heading and a WhatsApp prompt on the left, questions on the
+// right, in the same container as every other section. Native <details>, first one open.
+import Head from "./Head.astro";
+import Icon from "../Icon.astro";
+import { btnGhost } from "./ui";
+
+interface Props {
+  items: { q: string; a: string }[];
+  wa: string;
+}
+const { items, wa } = Astro.props;
+---
+
+<div class="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+  <div class="md:sticky md:top-28 md:self-start">
+    <Head kicker="FAQ" title="Questions patients ask us" lead="Can't find your question? Ask our team privately on WhatsApp." />
+    <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="faq-whatsapp" class={`mt-6 ${btnGhost}`} data-reveal>
+      <Icon name="whatsapp" class="h-5 w-5 text-[#17a388]" /> Ask a question
+    </a>
+  </div>
+  <div class="space-y-3" data-stagger="70">
+    {items.map((item, i) => (
+      <details class="group rounded-3xl bg-white px-6 py-1 border border-[#e6e0f3] shadow-[0_2px_12px_rgb(121_102_175/0.06)] transition open:shadow-[0_14px_30px_-18px_rgb(121_102_175/0.4)] open:border-[#c6bae6] md:px-7" open={i === 0}>
+        <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-base font-semibold text-[#1b1530] [&::-webkit-details-marker]:hidden">
+          {item.q}
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f0ebfb] text-[#625587] transition duration-300 group-open:rotate-45 group-open:bg-gradient-to-br group-open:from-[#7966af] group-open:to-[#ab5fb1] group-open:text-white" aria-hidden="true"><Icon name="plus" class="h-4 w-4" stroke={2.5} /></span>
+        </summary>
+        <p class="pb-5 pr-8 text-[15px] leading-7 text-[#4b4560]">{item.a}</p>
+      </details>
+    ))}
+  </div>
+</div>

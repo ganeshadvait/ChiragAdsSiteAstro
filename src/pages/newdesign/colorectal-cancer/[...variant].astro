@@ -1,0 +1,264 @@
+---
+// Design 1 ("Aurora", bright brand palette) for the colorectal-cancer ad pages. One file, three URLs,
+// mirroring the live pages:
+//   /newdesign/colorectal-cancer                                              ← /colorectal-cancer
+//   /newdesign/colorectal-cancer/best-colorectal-cancer-treatment-in-bangalore  ← same slug live
+//   /newdesign/colorectal-cancer/colorectal-laser-treatment-cost-in-bangalore   ← same slug live (cost first)
+// Built on the Design 1 kit (components/templates/aurora): equal bands that alternate white and
+// lavender, one container width, left-aligned section headings. noindex/nofollow.
+// Phone 08065916418 comes from contact.ts.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Motion from "@/components/templates/Motion.astro";
+import Icon from "@/components/templates/Icon.astro";
+import Header from "@/components/templates/aurora/Header.astro";
+import StickyCta from "@/components/templates/StickyCta.astro";
+import Footer from "@/components/templates/aurora/Footer.astro";
+import CrCost from "@/components/templates/CrCost.astro";
+import Hero from "@/components/templates/aurora/Hero.astro";
+import Band from "@/components/templates/aurora/Band.astro";
+import Head from "@/components/templates/aurora/Head.astro";
+import Faq from "@/components/templates/aurora/Faq.astro";
+import Location from "@/components/templates/aurora/Location.astro";
+import Reviews from "@/components/templates/aurora/Reviews.astro";
+import DoctorCard from "@/components/templates/aurora/DoctorCard.astro";
+import FinalCta from "@/components/templates/aurora/FinalCta.astro";
+import { card, cardHover, grid, iconTile, glass, btnPrimary, btnGhost, linkArrow, brandGradient } from "@/components/templates/aurora/ui";
+import { facts, doctors, whatsappWith } from "@/components/templates/data";
+import {
+  variants, type VariantKey, whatIs, symptoms, treatments, careJourney, whyChoose, crReviews, crFaqs, crCostFaqs,
+} from "@/components/templates/colorectal";
+import { getPhoneForPath, toTel } from "@/constants/contact";
+
+export function getStaticPaths() {
+  return (Object.keys(variants) as VariantKey[]).map((key) => ({
+    params: { variant: variants[key].path },
+    props: { key },
+  }));
+}
+
+const v = variants[Astro.props.key as VariantKey];
+const phone = getPhoneForPath(Astro.url.pathname);
+const wa = whatsappWith(
+  v.costFirst
+    ? "Hi, I'd like an estimate for colorectal cancer treatment."
+    : "Hi, I'd like to speak to a colorectal cancer specialist.",
+);
+const [titleStart, titleEnd] = v.heading.split(v.highlight);
+
+// Section order after the hero. Bands alternate white / lavender in this order, whatever it is.
+const order = v.costFirst
+  ? ["cost", "what", "symptoms", "treatments", "doctors", "journey", "why", "reviews", "location", "faq", "cta"]
+  : ["what", "symptoms", "treatments", "doctors", "journey", "why", "reviews", "cost", "location", "faq", "cta"];
+// Bowel-wall layers, inside → outside: pink lining deepening to violet (left → right stops).
+// Dark text on all of them (≥ 7:1).
+const tone = (key: string) => (order.indexOf(key) % 2 === 0 ? "white" : "tint") as "white" | "tint";
+---
+
+<BaseLayout noindex title={v.title} description="Colorectal cancer treatment in Bangalore at Chirag Global Hospitals: early detection, experienced colorectal surgeons and oncologists, personalised care, insurance support and EMI.">
+  <Motion />
+  <Header wa={wa} />
+
+  <main class="tpl overflow-x-clip bg-white text-[#1b1530]">
+    <Hero>
+      <Fragment slot="text">
+        <p class={`tpl-rise inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#625587] ${glass}`}>
+          <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ab5fb1] opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-[#ab5fb1]"></span></span>
+          {v.eyebrow}
+        </p>
+        <h1 class="tpl-rise-t mt-5 text-[2.3rem] font-bold leading-[1.08] tracking-tight md:text-[3.3rem] text-balance" style="--d:80ms">
+          {titleStart}<span class="tpl-gradtext" style="--c1:#7966af;--c2:#ab5fb1">{v.highlight}</span>{titleEnd}
+        </h1>
+        <p class="tpl-rise mt-5 max-w-xl text-lg leading-8 text-[#4b4560]" style="--d:160ms">{v.subtitle}</p>
+        <ul class="tpl-rise mt-6 grid max-w-xl gap-x-5 gap-y-3 text-[15px] sm:grid-cols-2" style="--d:240ms">
+          {v.bullets.map((b) => <li class="flex items-start gap-2.5"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7966af] to-[#ab5fb1] text-white"><Icon name="check" class="h-3 w-3" stroke={3} /></span>{b}</li>)}
+        </ul>
+        <div class="tpl-rise mt-8 flex flex-col gap-3 sm:flex-row" style="--d:320ms">
+          <a href={toTel(phone)} data-cta="hero-call" class={btnPrimary}><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp" class={btnGhost}><Icon name="whatsapp" class="h-5 w-5 text-[#17a388]" /> {v.costFirst ? "Get an estimate" : "Ask on WhatsApp"}</a>
+        </div>
+        <div class="tpl-rise mt-8 flex items-center gap-3" style="--d:400ms">
+          <div class="flex -space-x-3">
+            {doctors.map((d) => <img src={d.img} alt="" width="40" height="40" class="h-10 w-10 rounded-full bg-[#efeaf7] object-cover object-top ring-2 ring-white" />)}
+          </div>
+          <p class="text-sm leading-5 text-[#4b4560]"><span class="font-semibold text-[#1b1530]"><span class="text-[#F5A524]">★</span> {facts.rating}</span> from {facts.reviewCount} Google reviews<br />{facts.patients} patients treated</p>
+        </div>
+      </Fragment>
+      <Fragment slot="visual">
+        <div class={`absolute inset-x-2 bottom-0 top-10 rounded-3xl shadow-2xl shadow-[#7966af]/35 ${brandGradient}`} aria-hidden="true"></div>
+        <div class="absolute inset-x-2 bottom-0 top-10 rounded-3xl bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.4),transparent_55%)]" aria-hidden="true"></div>
+        <img src="/templates/team.webp" alt="Chirag Global Hospitals colorectal surgeons" width="886" height="719" fetchpriority="high" class="relative mx-auto w-[94%]" />
+        <div class={`tpl-float absolute -left-2 top-[40%] flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 md:-left-8 ${glass}`}>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7966af] to-[#ab5fb1] text-white"><Icon name="users" class="h-4.5 w-4.5" /></span>
+          <span class="text-sm leading-tight"><strong class="block">Surgeons &amp;</strong><span class="text-xs text-[#4b4560]">oncologists together</span></span>
+        </div>
+        <div class={`tpl-float absolute -right-2 top-[62%] flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 md:-right-8 ${glass}`} style="--d:-2s">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F8B956] text-[#1b1530]"><Icon name="file" class="h-4.5 w-4.5" /></span>
+          <span class="text-sm leading-tight"><strong class="block">Second opinion</strong><span class="text-xs text-[#4b4560]">available</span></span>
+        </div>
+        <div class={`absolute inset-x-8 -bottom-6 rounded-2xl px-4 py-3 text-center ${glass} bg-white/90`}>
+          <p class="font-bold">Our colorectal care team</p>
+          <p class="text-xs text-[#4b4560]">Led by Dr. Rajasekhar M R · {facts.years} years</p>
+        </div>
+      </Fragment>
+    </Hero>
+
+    {v.costFirst && <Band tone={tone("cost")} id="cost"><CrCost wa={wa} phone={phone} /></Band>}
+
+    {/* WHAT IS COLON CANCER — live page text, word for word; the ring diagram illustrates paragraph 2 */}
+    <Band tone={tone("what")}>
+      <div class="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+        <div>
+          <Head kicker="Understand the condition" title={whatIs.heading} />
+          <p class="mt-4 leading-7 text-[#4b4560]" data-reveal>{whatIs.paragraphs[0]}</p>
+        </div>
+        <figure class="group relative overflow-hidden rounded-3xl bg-[#efeaf9] md:order-first" data-reveal="zoom">
+          <img src="/coloncancer/colon%20cancer.webp" alt="A doctor explaining a model of the colon" width="1019" height="763" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+          <figcaption class={`absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl px-4 py-3 ${glass} bg-white/90`}>
+            <span class="text-3xl font-bold text-[#625587]">68</span>
+            <span class="text-sm leading-tight text-[#4b4560]">median age<br />at diagnosis</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class={`mt-10 grid items-center gap-10 md:mt-12 md:grid-cols-2 md:gap-12 ${card} md:p-12!`}>
+        <div data-reveal>
+          <p class="inline-flex items-center gap-2 text-sm font-semibold text-[#99509f]"><span class="h-1.5 w-6 rounded-full bg-gradient-to-r from-[#F8B956] to-[#ab5fb1]" aria-hidden="true"></span>Layers of the bowel wall</p>
+          <p class="mt-3 text-[17px] leading-8 text-[#2d2740]">{whatIs.paragraphs[1]}</p>
+        </div>
+
+        {/* The four layers as a plain numbered list, inside → outside. */}
+        <ol class="grid gap-3" data-stagger aria-label="The four layers of the bowel wall, from the inside lining to the outside">
+          {whatIs.layers.map((l, i) => (
+            <li class="flex items-center gap-4 rounded-2xl bg-[#f5f1fd] px-5 py-4" data-reveal>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7966af] to-[#ab5fb1] text-sm font-bold text-white" aria-hidden="true">{i + 1}</span>
+              <div>
+                <p class="text-[17px] font-semibold text-[#1b1530]">{l.name}</p>
+                {l.note && <p class="mt-0.5 text-sm leading-5 text-[#4b4560]">{l.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Band>
+
+    {/* SYMPTOMS */}
+    <Band tone={tone("symptoms")}>
+      <Head kicker="Warning signs" title="Symptoms you shouldn't ignore" lead="Many of these have simple causes, but they should always be checked by a specialist." />
+      <div class={`${grid} lg:grid-cols-[1fr_20rem]`}>
+        <ul class="grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3" data-stagger="80">
+          {symptoms.map((s, i) => (
+            <li class={`group ${card} ${cardHover}`}>
+              <span class={`${iconTile} text-sm font-bold transition duration-300 group-hover:rotate-6 group-hover:scale-110`}>{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="mt-5 text-lg font-semibold">{s.title}</h3>
+              <p class="mt-2 text-[15px] leading-6 text-[#4b4560]">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+        <aside class={`relative isolate flex flex-col justify-between overflow-hidden rounded-3xl p-6 text-white md:p-7 ${brandGradient}`} data-reveal="right">
+          <div class="tpl-blob absolute -bottom-16 -right-16 -z-10 h-56 w-56 rounded-full bg-[#f3a8e9]/45 blur-3xl" aria-hidden="true"></div>
+          <div>
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20"><Icon name="clock" class="h-6 w-6" /></span>
+            <h3 class="mt-5 text-2xl font-bold leading-tight">Why early diagnosis matters</h3>
+            <p class="mt-3 leading-7">If you notice any of these symptoms, early evaluation guides your next steps, reduces delays and improves outcomes.</p>
+          </div>
+          <a href={toTel(phone)} data-cta="symptoms-call" class="tpl-shine mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-[#F8B956] px-7 font-semibold text-[#1b1530] transition hover:-translate-y-0.5 hover:bg-[#ffc56a]"><Icon name="calendar" class="h-5 w-5" /> Book a consultation</a>
+        </aside>
+      </div>
+    </Band>
+
+    {/* TREATMENT OPTIONS */}
+    <Band tone={tone("treatments")}>
+      <Head kicker="Treatment options" title="A plan built around your stage and needs" />
+      <ul class={`${grid} sm:grid-cols-2 lg:grid-cols-3`} data-stagger="90">
+        {treatments.map((t) => (
+          <li class={`group ${card} ${cardHover}`}>
+            <span class={`${iconTile} transition duration-300 group-hover:rotate-6 group-hover:scale-110`}><Icon name={t.icon} class="h-6 w-6" /></span>
+            <h3 class="mt-5 text-lg font-semibold">{t.title}</h3>
+            <p class="mt-2 text-[15px] leading-6 text-[#4b4560]">{t.text}</p>
+          </li>
+        ))}
+        <li class="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#efe8fd] to-[#fbe6f8] p-6 border border-[#efd8f0] md:p-7">
+          <div>
+            <h3 class="text-lg font-semibold">Not sure which applies to you?</h3>
+            <p class="mt-2 text-[15px] leading-6 text-[#4b4560]">The doctors decide the right combination after evaluation and staging, and explain it to you.</p>
+          </div>
+          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="treatment-whatsapp" class={`mt-6 ${linkArrow}`}>Ask a specialist <Icon name="arrow" class="h-4 w-4" /></a>
+        </li>
+      </ul>
+    </Band>
+
+    {/* DOCTORS */}
+    <Band tone={tone("doctors")} id="doctors">
+      <Head kicker="Your specialists" title="Experienced colorectal surgeons. Female doctors too." />
+      <ul class={`${grid} grid-cols-2 lg:grid-cols-4`} data-stagger="100">
+        {doctors.map((d) => <DoctorCard d={d} />)}
+      </ul>
+    </Band>
+
+    {/* CARE JOURNEY */}
+    <Band tone={tone("journey")}>
+      <div class="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+        <div class="md:sticky md:top-28 md:self-start">
+          <Head kicker="Your care, step by step" title="From first visit to follow-up" lead="One team coordinates every step, so you always know what comes next." />
+          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="journey-whatsapp" class={`mt-6 ${btnGhost}`} data-reveal><Icon name="whatsapp" class="h-5 w-5 text-[#17a388]" /> Start with a private chat</a>
+        </div>
+        <ol class="relative" data-progress>
+          <span class="absolute bottom-6 left-6 top-6 w-0.5 bg-[#7966af]/15" aria-hidden="true"></span>
+          <span class="absolute bottom-6 left-6 top-6 w-0.5 origin-top bg-gradient-to-b from-[#7966af] to-[#ab5fb1]" style="transform:scaleY(var(--p,1))" aria-hidden="true"></span>
+          {careJourney.map((s, i) => (
+            <li class="relative flex gap-5 pb-5 last:pb-0 md:pb-6" data-reveal="left" style={`--d:${i * 60}ms`}>
+              <span class={`relative z-10 ${iconTile}`}><Icon name={s.icon} class="h-5 w-5" /></span>
+              <div class={`flex-1 ${card} ${cardHover}`}>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#99509f]">{s.when}</p>
+                <h3 class="mt-1 text-lg font-semibold">{s.title}</h3>
+                <p class="mt-2 text-[15px] leading-6 text-[#4b4560]">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Band>
+
+    {/* WHY CHOOSE */}
+    <Band tone={tone("why")}>
+      <Head kicker="Why Chirag Global Hospitals" title="Comprehensive care. Advanced treatment." />
+      <ul class={`${grid} sm:grid-cols-2 lg:grid-cols-3`} data-stagger="90">
+        {whyChoose.map((w) => (
+          <li class={`group ${card} ${cardHover}`}>
+            <span class={`${iconTile} transition duration-300 group-hover:rotate-6 group-hover:scale-110`}><Icon name={w.icon} class="h-6 w-6" /></span>
+            <h3 class="mt-5 text-lg font-semibold">{w.title}</h3>
+            <p class="mt-2 text-[15px] leading-6 text-[#4b4560]">{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </Band>
+
+    {/* REVIEWS */}
+    <Band tone={tone("reviews")} id="reviews">
+      <Head kicker="Patient stories" title={`Rated ${facts.rating}★ by ${facts.reviewCount} patients`}>
+        <a slot="action" href={facts.reviewsUrl} target="_blank" rel="noopener noreferrer" class={linkArrow}>Read all on Google <Icon name="arrow" class="h-4 w-4" /></a>
+      </Head>
+      <Reviews slot="bleed" reviews={crReviews} />
+    </Band>
+
+    {!v.costFirst && <Band tone={tone("cost")} id="cost"><CrCost wa={wa} phone={phone} /></Band>}
+
+    {/* LOCATION */}
+    <Band tone={tone("location")}>
+      <Head kicker="Visit us" title="Best colorectal hospital in Bangalore" />
+      <div class="mt-10 md:mt-12"><Location /></div>
+    </Band>
+
+    {/* FAQ */}
+    <Band tone={tone("faq")} id="faq"><Faq items={v.costFirst ? crCostFaqs : crFaqs} wa={wa} /></Band>
+
+    {/* FINAL CTA */}
+    <Band tone={tone("cta")}>
+      <FinalCta title="Don't wait on worrying symptoms" text="Talk to our team today and book a consultation, or a second opinion, with a colorectal specialist." phone={phone} wa={wa} />
+    </Band>
+  </main>
+
+  <Footer wa={wa} />
+  <StickyCta whatsappHref={wa} />
+</BaseLayout>
+

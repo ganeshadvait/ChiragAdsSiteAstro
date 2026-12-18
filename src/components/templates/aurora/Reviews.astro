@@ -1,0 +1,28 @@
+---
+// Endless strip of Google reviews, edge to edge. Put it in a Band's "bleed" slot.
+// Stars only when every review shown is 5-star.
+import Icon from "../Icon.astro";
+
+interface Props {
+  reviews: { name: string; quote: string }[];
+  stars?: boolean;
+}
+const { reviews, stars = true } = Astro.props;
+---
+
+<div class="tpl-marquee mt-7 py-3 md:mt-9" style="--dur:55s;--gap:1.5rem">
+  <ul class="tpl-track">
+    {[...reviews, ...reviews].map((r, i) => (
+      <li class:list={["flex w-[300px] shrink-0 flex-col rounded-3xl bg-white p-6 border border-[#e6e0f3] shadow-[0_2px_12px_rgb(121_102_175/0.06)] md:w-[380px] md:p-7", i >= reviews.length && "tpl-dup"]} aria-hidden={i >= reviews.length ? "true" : undefined}>
+        <div class="flex items-center justify-between">
+          {stars
+            ? <span class="flex gap-0.5 text-[#F5A524]" role="img" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span>
+            : <span class="rounded-full bg-[#fdf0d9] px-2.5 py-1 text-[11px] font-semibold text-[#7a4f00]">Google review</span>}
+          <Icon name="quote" class="h-7 w-7 text-[#ab5fb1]/25" />
+        </div>
+        <blockquote class="mt-4 flex-1 text-[15px] leading-7 text-[#2d2740]">“{r.quote}”</blockquote>
+        <p class="mt-5 flex items-center gap-3 text-sm font-semibold text-[#1b1530]"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#7966af] to-[#ab5fb1] text-white">{r.name[0]}</span>{r.name}</p>
+      </li>
+    ))}
+  </ul>
+</div>

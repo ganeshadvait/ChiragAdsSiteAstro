@@ -9,6 +9,9 @@ import FloatingLanguageSwitcher from "@/components/GoogleTranslate/GoogleTransla
 interface Props {
   title?: string;
   description?: string;
+  /** No longer needed: every page is noindex, nofollow (ad landing pages only). Kept so existing
+   *  callers still type-check. */
+  noindex?: boolean;
 }
 
 const {
@@ -26,6 +29,8 @@ const {
     <link rel="icon" type="image/webp" href="/Chirag-New-logo_.webp" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {/* Every page on this site is an ad landing page: keep all of them out of search results. */}
+    <meta name="robots" content="noindex, nofollow" />
 
     <script is:inline>
       // Mark the active language on <html> before first paint so CSS
@@ -68,7 +73,7 @@ const {
         })(window, document, "script", "dataLayer", "GTM-WFRRMC43");
       });
     </script>
-    <script async src=“https://cdn.decentcare.ai/t/chirag-global.js”></script>
+    <script async src="https://cdn.decentcare.ai/t/chirag-global.js"></script>
   </head>
   <body class="antialiased">
     <!-- Google Tag Manager (noscript) -->

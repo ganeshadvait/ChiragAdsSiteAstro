@@ -20,7 +20,7 @@ const SPECIAL_PHONE_PAGES = [
   "/expert-pediatric-anal-care-treatment-in-bangalore",
 ];
 // Whole sections (the page itself and every page under it) → 08065916418
-const SPECIAL_PHONE_SECTIONS = ["/colorectal-cancer"];
+const SPECIAL_PHONE_SECTIONS = ["/colorectal-cancer", "/newdesign/colorectal-cancer", "/newdesign/template-4"];
 
 // Meta (Facebook/Instagram) ad landing pages → 08065074720
 // Separate number so Meta calls can be tracked apart from Google Ads.
