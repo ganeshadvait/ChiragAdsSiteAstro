@@ -121,14 +121,14 @@ const glass = "bg-white/70 backdrop-blur-xl ring-1 ring-white/80 shadow-[0_8px_3
       </div>
     </section>
 
-    {/* 4 DOCTORS */}
+    {/* DOCTORS */}
     <section class="bg-gradient-to-b from-[#fbfaff] via-[#f3eef9] to-[#fbfaff] py-20 md:py-28">
       <div class="mx-auto max-w-6xl px-4">
         <div data-reveal>
           <p class="text-sm font-semibold text-[#99509f]">Your specialists</p>
           <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight md:text-4xl">Experienced hands. Female doctors too.</h2>
         </div>
-        <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4" data-stagger="100">
+        <ul class="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-3 max-lg:[&>li:last-child]:col-span-2 max-lg:[&>li:last-child]:mx-auto max-lg:[&>li:last-child]:w-1/2" data-stagger="100">
           {doctors.map((d) => (
             <li class="group overflow-hidden rounded-[2rem] bg-white ring-1 ring-[#625587]/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#625587]/15">
               <div class="relative flex h-44 items-end justify-center overflow-hidden bg-gradient-to-br from-[#e9e4f7] via-[#f2eefb] to-[#f6ecf7] md:h-60">

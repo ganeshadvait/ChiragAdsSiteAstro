@@ -182,7 +182,7 @@ const tone = (key: string) => (order.indexOf(key) % 2 === 0 ? "white" : "tint") 
     {/* REST OF THE TEAM */}
     <Band tone={tone("team")} id="doctors">
       <Head kicker="The team around him" title="More specialists, including female doctors" />
-      <ul class={`${grid} grid-cols-2 lg:grid-cols-3 [&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1`} data-stagger="100">
+      <ul class={`${grid} mx-auto max-w-3xl grid-cols-2`} data-stagger="100">
         {team.map((d) => <DoctorCard d={d} />)}
       </ul>
     </Band>

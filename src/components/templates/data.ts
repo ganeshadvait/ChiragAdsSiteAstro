@@ -36,14 +36,6 @@ export const doctors = [
     cutout: "/templates/dr-shreedevi.webp",
   },
   {
-    name: "Dr. Padmanabh R Bhat",
-    role: "General Surgeon",
-    qualification: "MBBS, MS (Gen Surgery), FRCS (Edin)",
-    experience: "28 Years",
-    img: "/doctorpadmanabhcard.avif",
-    cutout: "/templates/dr-padmanabh.webp",
-  },
-  {
     name: "Dr. Jyotsna Vemulapalli",
     role: "Colorectal Surgeon & Proctologist",
     qualification: "MBBS, MS General Surgery",
