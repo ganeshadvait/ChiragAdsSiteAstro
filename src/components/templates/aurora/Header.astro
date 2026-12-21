@@ -80,11 +80,7 @@ const callCls = pill
     d.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => d.removeAttribute("open")));
     document.addEventListener("click", (e) => { if (!d.contains(e.target as Node)) d.removeAttribute("open"); });
   });
-
-  // Move the floating language switcher into the header slot (only when the page asks for it).
-  const slot = document.querySelector("header [data-lang-slot]");
-  const sw = document.querySelector("[data-lang-switcher]");
-  if (slot && sw) { slot.replaceWith(sw); sw.setAttribute("data-docked", ""); }
+  // Docking the language switcher into [data-lang-slot] is handled by Motion.astro.
 </script>
 
 <style>
@@ -92,14 +88,6 @@ const callCls = pill
   .menu .icon-close { display: none; }
   .menu[open] .icon-open { display: none; }
   .menu[open] .icon-close { display: block; }
-  /* Language switcher docked in the header: a 44px round icon button, panel drops down. */
-  :global(header [data-lang-switcher][data-docked]) { position: relative !important; inset: auto !important; z-index: auto; }
-  :global(header [data-docked] [data-lang-toggle]) { width: 44px; height: 44px; padding: 0 !important; justify-content: center; box-shadow: none; border-color: #ddd5ef; color: #625587; }
-  :global(header [data-docked] [data-lang-panel]) { position: absolute; top: calc(100% + 12px); bottom: auto; right: 0; left: auto; transform-origin: top right; }
-  @media (max-width: 767px) {
-    /* phones: pin the panel to the screen's right edge so it never runs off the left side */
-    :global(header [data-docked] [data-lang-panel]) { position: fixed; top: 72px; right: 16px !important; }
-  }
   @media (prefers-reduced-motion: no-preference) {
     :global(html) { scroll-behavior: smooth; }
   }

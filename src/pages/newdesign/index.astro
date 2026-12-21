@@ -1,49 +1,38 @@
 ---
-// Internal review page (/newdesign): the five ad landing-page designs side by side. Every design has
-// the same 14 sections, content and order; only the visual style differs. Below them, Design 1
-// applied to other live pages. /newdesign/templates redirects here (its old address).
+// Internal review page (/newdesign): the four colorectal-cancer ad landing-page designs side by side.
+// Same content (colorectal.ts), each with its own layout, look and interactions. Below them, the
+// aurora style applied to other live pages. /newdesign/templates redirects here (its old address).
 // noindex — for the client and team, not for patients or search engines.
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-const sections = [
-  "Hero", "Trust strip", "Why laser", "Doctors", "Treatment journey", "Laser vs conventional", "Myths vs facts",
-  "Patient reviews", "Cost & EMI", "Symptom check", "Privacy & female doctors", "Location", "FAQ", "Final call to action",
-];
 
 const templates = [
   {
     href: "/newdesign/template-1",
-    name: "1 · Aurora",
-    look: "Light and airy in the brand colours: soft moving gradient blobs, frosted-glass cards, the surgeon with floating stat badges, a bento grid and an endless review strip.",
+    name: "1 · Vivid",
+    look: "A bold brand-gradient hero (purple → magenta, gold accents) with the team, pastel brand tiles, treatment cards that stack as you scroll, and a reviews band that grows to full width with a moving strip.",
     colors: ["#625587", "#99509f", "#F8B956"],
   },
   {
     href: "/newdesign/template-2",
-    name: "2 · Midnight",
-    look: "Dark premium: glowing grid, neon purple and teal, cards with a light that follows the pointer, a glowing timeline. Stands out in Instagram and Facebook feeds.",
-    colors: ["#0b0a14", "#2dd4b0", "#c4b5fd"],
+    name: "2 · Glow",
+    look: "Centred and airy: drifting brand glows, an animated gradient headline, the team in a panel that grows as you scroll, symptom cards that light up on hover, treatment tabs and two rows of gliding reviews.",
+    colors: ["#f2effa", "#625587", "#99509f"],
   },
   {
     href: "/newdesign/template-3",
-    name: "3 · Clinic Fresh",
-    look: "Bright white and mint, like a modern health app: centred hero over the team, big count-up stats, a sticky step list and pricing-style cost cards.",
-    colors: ["#ffffff", "#0e7f6b", "#0f2a26"],
+    name: "3 · Sunrise",
+    look: "Warm and hopeful: a split-screen hero on a gold → pink → lavender dawn gradient, a moving trust ribbon, and a page background that changes colour from section to section. Round doctor portraits; a cost line that draws itself.",
+    colors: ["#ffe3a8", "#99509f", "#625587"],
   },
   {
     href: "/newdesign/template-4",
     name: "4 · Soft Care",
-    look: "Colorectal cancer content in warm pastels: a gradient hero photo panel, a gentle step path, and FAQs shown as a chat. Calm and reassuring.",
+    look: "Warm pastels in plum and blush: a gradient hero photo panel, a gentle step path and FAQs shown as a chat. Calm and reassuring.",
     colors: ["#fff8f5", "#625587", "#fde9e6"],
-  },
-  {
-    href: "/newdesign/template-5",
-    name: "5 · Editorial Premium",
-    look: "Cream, ink and gold with serif type, arch-shaped photo frames, images that wipe in and an endless strip of patient quotes. Feels like a premium private hospital.",
-    colors: ["#fbf7f0", "#221c2e", "#8a5d22"],
   },
 ];
 
-// Design 1 applied to other live pages (same address after /newdesign as the live page).
+// The aurora style applied to other live pages (same address after /newdesign as the live page).
 const design1Pages = [
   { href: "/newdesign/colorectal-cancer", name: "Colorectal cancer", live: "/colorectal-cancer" },
   { href: "/newdesign/colorectal-cancer/best-colorectal-cancer-treatment-in-bangalore", name: "Colorectal cancer · best treatment", live: "/colorectal-cancer/best-colorectal-cancer-treatment-in-bangalore" },
@@ -55,17 +44,12 @@ const design1Pages = [
 <BaseLayout noindex title="Ad Landing Page Designs | Chirag (internal)" description="Internal review of landing page designs.">
   <main class="tpl mx-auto max-w-5xl px-4 py-12 text-[#1f1a2e]">
     <p class="text-sm font-semibold uppercase tracking-wider text-[#625587]">Internal · not indexed</p>
-    <h1 class="mt-2 text-3xl font-bold md:text-4xl">Landing page designs: laser piles treatment</h1>
+    <h1 class="mt-2 text-3xl font-bold md:text-4xl">Landing page designs: colorectal cancer treatment</h1>
     <p class="mt-3 max-w-2xl text-gray-600">
-      Five designs with the same content and the same 14 sections in the same order, so they can be compared, or
-      A/B tested, on design alone. All share phone routing, GTM tracking, the sticky mobile Call/WhatsApp bar and
+      Four designs with the same colorectal-cancer content, each with its own layout and interactions, so they can
+      be compared, or A/B tested. All share phone routing, GTM tracking, the sticky mobile Call/WhatsApp bar and
       noindex, nofollow. Every design animates as you scroll (switched off for visitors who prefer reduced motion). Open each one on a phone first: most ad traffic is mobile.
     </p>
-
-    <details class="mt-6 rounded-2xl border border-gray-200 bg-white p-5">
-      <summary class="cursor-pointer font-semibold">Sections in every design (14)</summary>
-      <ol class="mt-3 grid list-decimal gap-1 pl-5 text-sm text-gray-600 sm:grid-cols-2">{sections.map((s) => <li>{s}</li>)}</ol>
-    </details>
 
     <ul class="mt-8 grid gap-5 md:grid-cols-2">
       {templates.map((t) => (
@@ -79,8 +63,8 @@ const design1Pages = [
       ))}
     </ul>
 
-    <h2 class="no-section-heading mt-14 text-2xl font-bold">Design 1 on other pages</h2>
-    <p class="mt-2 max-w-2xl text-gray-600">The Aurora design in brand colours, filled with the content of these live pages.</p>
+    <h2 class="no-section-heading mt-14 text-2xl font-bold">Live-page redesigns (aurora style)</h2>
+    <p class="mt-2 max-w-2xl text-gray-600">The aurora style in brand colours, filled with the content of these live pages.</p>
     <ul class="mt-6 grid gap-4 md:grid-cols-2">
       {design1Pages.map((p) => (
         <li class="flex flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">

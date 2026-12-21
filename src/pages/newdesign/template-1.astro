@@ -1,340 +1,476 @@
 ---
-// DESIGN 1 — "Aurora": light and airy, in the Chirag brand palette (purple #625587, plum #99509f,
-// gold #F8B956; WhatsApp green only on WhatsApp buttons). Soft animated gradient blobs, frosted-glass cards,
-// the surgeon as a cut-out with floating stat badges, a bento grid and an endless review strip.
-// All five designs share the same 14 sections, content and order (see data.ts).
+// DESIGN 1 — "Vivid". Colorectal-cancer content (colorectal.ts), brand colours only:
+// purple #625587, magenta #99509f, gold #F8B956 (plus their tints and a deep plum).
+//   • Big brand-gradient hero with moving glows, the checklist and the patient-rating row.
+//   • What is colorectal cancer (live-page text) with the 4 bowel-wall layers as a depth scale.
+//   • Care journey on a line that draws itself; why-Chirag cards next to a sticky summary.
+//   • White stats card overlapping the hero; numbers count up.
+//   • Symptoms on soft brand-tint tiles; headings rise in word by word.
+//   • Treatment as sticky cards that pile on top of each other while you scroll.
+//   • Reviews on a deep band that grows from a rounded card to full width, with a moving strip.
+//   • FAQ next to a specialist "ask us" card; location photo with parallax; gradient finale.
+//   • Thin reading-progress bar at the top. All motion is off for reduced-motion users.
+// noindex/nofollow (BaseLayout). Phone 08065916418 (contact.ts).
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Motion from "@/components/templates/Motion.astro";
 import Icon from "@/components/templates/Icon.astro";
-import TplHeader from "@/components/templates/TplHeader.astro";
 import StickyCta from "@/components/templates/StickyCta.astro";
-import TplFaq from "@/components/templates/TplFaq.astro";
-import TplFooter from "@/components/templates/TplFooter.astro";
-import SymptomCheck from "@/components/templates/SymptomCheck.astro";
-import {
-  facts, hero, trust, benefits, doctors, journey, comparison, myths, reviews, cost, privacy, femaleDoctors, whatsappWith,
-} from "@/components/templates/data";
+import Header from "@/components/templates/aurora/Header.astro";
+import Footer from "@/components/templates/aurora/Footer.astro";
+import { facts, doctors, whatsappWith } from "@/components/templates/data";
+import { variants, whatIs, symptoms, treatments, careJourney, whyChoose, crReviews, crCost, crFaqs } from "@/components/templates/colorectal";
 import { getPhoneForPath, toTel } from "@/constants/contact";
 
+const v = variants.overview;
 const phone = getPhoneForPath(Astro.url.pathname);
-const wa = whatsappWith("Hi, I'd like to know about laser piles treatment.");
-const titleStart = hero.title.replace("30-year colorectal specialist", "");
-const glass = "bg-white/70 backdrop-blur-xl ring-1 ring-white/80 shadow-[0_8px_32px_rgb(98_85_135/0.12)]";
+const wa = whatsappWith("Hi, I'd like to speak to a colorectal cancer specialist.");
+
+// Brand tints: every text colour passes 4.5:1 on its own tint.
+const tones = [
+  { bg: "bg-[#f2effa]", fg: "text-[#4f4380]" },
+  { bg: "bg-[#f9ecf7]", fg: "text-[#87408c]" },
+  { bg: "bg-[#fff4dc]", fg: "text-[#7a4d00]" },
+  { bg: "bg-[#ece7fa]", fg: "text-[#4f4380]" },
+  { bg: "bg-[#fbe8f4]", fg: "text-[#87408c]" },
+  { bg: "bg-[#ffefd2]", fg: "text-[#7a4d00]" },
+];
+const docBg = [
+  "bg-gradient-to-b from-[#e6e0f7] to-[#f7f5fd]",
+  "bg-gradient-to-b from-[#f6dcef] to-[#fdf6fb]",
+  "bg-gradient-to-b from-[#ffe6b3] to-[#fff9ec]",
+];
+const stats = [
+  { value: `${facts.rating}★`, label: `${facts.reviewCount} Google reviews`, icon: "star" },
+  { value: facts.patients, label: "patients treated", icon: "users" },
+  { value: "30+ yrs", label: "colorectal experience", icon: "award" },
+  { value: "0%", label: "interest EMI", icon: "wallet" },
+];
+// Bowel-wall layers, inside → outside: lightest tint to full brand purple.
+const layerCls = ["bg-[#f2effa] text-[#4f4380]", "bg-[#ddd4f3] text-[#3f3470]", "bg-[#b9a6df] text-[#231b42]", "bg-gradient-to-r from-[#625587] to-[#99509f] text-white"];
+const shreedevi = doctors.find((d) => d.name.includes("Shreedevi")) ?? doctors[0];
+const lead = doctors[0];
+const team = doctors.slice(1);
+
+const wrap = "mx-auto max-w-6xl px-4 md:px-6";
+const pad = "scroll-mt-20 py-16 md:py-24";
+const muted = "text-[#5b5470]";
+const h2 = "no-section-heading text-balance text-[2rem] font-bold leading-[1.1] tracking-tight md:text-[2.75rem]";
+const eyebrow = "text-sm font-bold uppercase tracking-[0.14em] text-[#99509f]";
+const grad = "bg-[linear-gradient(130deg,#2f2557_0%,#4f4380_35%,#625587_58%,#99509f_100%)]";
+const gradText = "bg-gradient-to-r from-[#625587] to-[#99509f] bg-clip-text text-transparent";
+const btnGrad = "inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#625587] to-[#99509f] px-7 font-semibold text-white shadow-[0_14px_28px_-12px_rgb(153_80_159/0.7)] transition hover:-translate-y-0.5 hover:brightness-110";
+const btnGold = "tpl-shine inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#F8B956] px-7 font-semibold text-[#2b1f05] shadow-[0_14px_30px_-12px_rgb(0_0_0/0.45)] transition hover:-translate-y-0.5 hover:bg-[#ffc66d]";
 ---
 
-<BaseLayout noindex title="Laser Piles Treatment in Bangalore | Design 1 | Chirag Hospitals" description="Laser piles treatment in Bangalore by senior colorectal surgeons. 30-minute procedure, discharge within 24 hours, EMI available.">
-  <Motion />
-  <TplHeader />
+<BaseLayout noindex title="Colorectal Cancer Treatment in Bangalore | Design 1 | Chirag Hospitals" description="Colorectal cancer treatment in Bangalore at Chirag Global Hospitals: early detection, experienced colorectal surgeons, personalised care, insurance support and EMI.">
+  <Motion progress />
+  <Header wa={wa} pill lang />
 
-  <main class="tpl overflow-x-clip bg-[#fbfaff] text-[#1b1530]">
-    {/* 1 HERO */}
-    <section class="relative isolate">
-      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div class="tpl-blob absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#d9d0f5] opacity-70 blur-3xl"></div>
-        <div class="tpl-blob absolute -right-20 top-20 h-[28rem] w-[28rem] rounded-full bg-[#f0dcf2] opacity-60 blur-3xl [animation-delay:-6s]"></div>
-        <div class="tpl-blob absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#ffe3bd] opacity-60 blur-3xl [animation-delay:-11s]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(#625587_1px,transparent_1px)] [background-size:22px_22px] opacity-[0.07]"></div>
-      </div>
-
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-10 md:grid-cols-[1.05fr_0.95fr] md:pb-28 md:pt-16">
-        <div>
-          <p class={`tpl-rise inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#625587] ${glass}`}>
-            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#99509f] opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-[#99509f]"></span></span>
-            {hero.eyebrow}
-          </p>
-          <h1 class="tpl-rise-t mt-5 text-[2.3rem] font-bold leading-[1.08] tracking-tight md:text-[3.4rem] text-balance" style="--d:80ms">
-            {titleStart}<span class="tpl-gradtext" style="--c1:#625587;--c2:#99509f"><span class="whitespace-nowrap">30-year</span> colorectal specialist</span>
-          </h1>
-          <p class="tpl-rise mt-5 max-w-xl text-lg leading-8 text-[#4b4560]" style="--d:160ms">{hero.subtitle}</p>
-          <ul class="tpl-rise mt-6 grid max-w-lg grid-cols-2 gap-x-4 gap-y-2.5 text-[15px]" style="--d:240ms">
-            {hero.bullets.map((b) => <li class="flex items-center gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#625587]/12 text-[#625587]"><Icon name="check" class="h-3 w-3" stroke={3} /></span>{b}</li>)}
-          </ul>
-          <div class="tpl-rise mt-8 flex flex-col gap-3 sm:flex-row" style="--d:320ms">
-            <a href={toTel(phone)} data-cta="hero-call" class="tpl-shine group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#625587] to-[#7d6bb0] px-7 font-semibold text-white shadow-lg shadow-[#625587]/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#625587]/40">
-              <Icon name="phone" class="h-5 w-5" /> Call {phone}
-            </a>
-            <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp" class={`inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl px-7 font-semibold text-[#625587] transition hover:-translate-y-0.5 ${glass}`}>
-              <Icon name="whatsapp" class="h-5 w-5 text-[#17a388]" /> Ask on WhatsApp
-            </a>
-          </div>
-          <div class="tpl-rise mt-8 flex items-center gap-3" style="--d:400ms">
-            <div class="flex -space-x-3">
-              {doctors.map((d) => <img src={d.img} alt="" width="40" height="40" class="h-10 w-10 rounded-full bg-[#efeaf7] object-cover object-top ring-2 ring-white" />)}
+  <main class="tpl overflow-x-clip bg-white text-[#1e1830]">
+    {/* HERO */}
+    <section id="top" class="px-2 pt-2 md:px-4 md:pt-4">
+      <div class={`relative isolate overflow-hidden rounded-[28px] text-white md:rounded-[40px] ${grad}`}>
+        <div class="tpl-blob absolute -left-24 -top-24 -z-10 h-96 w-96 rounded-full bg-[#F8B956]/30 blur-3xl" aria-hidden="true"></div>
+        <div class="tpl-blob absolute -bottom-32 right-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#d58ad6]/35 blur-3xl" style="animation-delay:-6s" aria-hidden="true"></div>
+        <div class="mx-auto grid max-w-6xl items-end gap-4 px-5 pt-10 md:px-8 md:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-8">
+          <div class="pb-2 lg:pb-28">
+            <p class="tpl-rise inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur"><Icon name="heart" class="h-4 w-4 text-[#F8B956]" /> {v.eyebrow}</p>
+            <h1 class="tpl-rise-t mt-5 text-balance text-[2.5rem] font-bold leading-[1.04] tracking-[-0.02em] md:text-[3.75rem]" style="--d:80ms">
+              Colorectal cancer treatment <span class="text-[#F8B956]">in Bangalore</span>
+            </h1>
+            <p class="tpl-rise mt-5 max-w-lg text-lg leading-8 text-white/90" style="--d:160ms">{v.subtitle}</p>
+            <ul class="tpl-rise mt-6 grid max-w-lg gap-x-5 gap-y-2.5 text-[15px] sm:grid-cols-2 max-sm:[&>li:nth-child(n+3)]:hidden" style="--d:200ms">
+              {v.bullets.slice(0, 4).map((b) => <li class="flex items-start gap-2.5"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F8B956] text-[#2b1f05]"><Icon name="check" class="h-3 w-3" /></span>{b}</li>)}
+            </ul>
+            <div class="tpl-rise mt-8 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
+              <a href={toTel(phone)} data-cta="hero-call" class={btnGold}><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+              <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp" class="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-white/15 px-7 font-semibold text-white ring-1 ring-white/50 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25"><Icon name="whatsapp" class="h-5 w-5" /> WhatsApp us</a>
             </div>
-            <p class="text-sm leading-5 text-[#4b4560]"><span class="font-semibold text-[#1b1530]"><span class="text-[#C77F00]">★</span> {facts.rating}</span> from {facts.reviewCount} Google reviews<br />{facts.patients} patients treated</p>
+            <div class="tpl-rise mt-7 flex items-center gap-3" style="--d:300ms">
+              <span class="flex -space-x-3" aria-hidden="true">{doctors.map((d) => <img src={d.img} alt="" width="40" height="40" class="h-10 w-10 rounded-full bg-white object-cover object-top ring-2 ring-[#4f4380]" />)}</span>
+              <p class="text-sm leading-5 text-white/85"><span class="font-semibold text-white"><span class="text-[#F8B956]">★</span> {facts.rating}</span> from {facts.reviewCount} Google reviews<br />{facts.patients} patients treated</p>
+            </div>
           </div>
-        </div>
-
-        <div class="relative mx-auto w-full max-w-md">
-          <div class="absolute inset-x-4 bottom-0 top-8 rounded-[3rem] bg-gradient-to-br from-[#625587] via-[#7d6bb0] to-[#99509f] shadow-2xl shadow-[#625587]/30" aria-hidden="true"></div>
-          <div class="absolute inset-x-4 bottom-0 top-8 rounded-[3rem] bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.35),transparent_55%)]" aria-hidden="true"></div>
-          <img src={doctors[0].cutout} alt="Dr. Rajasekhar M R, Chief Colorectal Surgeon" width="474" height="524" fetchpriority="high" class="relative mx-auto w-[88%]" />
-          <div class={`tpl-float absolute -left-2 top-16 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 md:-left-8 ${glass}`}>
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#625587] text-white"><Icon name="clock" class="h-4.5 w-4.5" /></span>
-            <span class="text-sm leading-tight"><strong class="block">30 min</strong><span class="text-xs text-[#4b4560]">procedure</span></span>
-          </div>
-          <div class={`tpl-float absolute -right-2 top-1/2 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 md:-right-8 ${glass}`} style="--d:-2s">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F8B956] text-[#1b1530]"><Icon name="home" class="h-4.5 w-4.5" /></span>
-            <span class="text-sm leading-tight"><strong class="block">24 hrs</strong><span class="text-xs text-[#4b4560]">to go home</span></span>
-          </div>
-          <div class={`absolute inset-x-8 -bottom-6 rounded-2xl px-4 py-3 text-center ${glass} bg-white/90`}>
-            <p class="font-bold">Dr. Rajasekhar M R</p>
-            <p class="text-xs text-[#4b4560]">Chief Colorectal Surgeon · {facts.years} years</p>
+          <div class="tpl-rise relative" style="--d:200ms">
+            <div class="absolute left-1/2 top-[6%] -z-10 aspect-square w-[86%] -translate-x-1/2 rounded-full bg-white/10" aria-hidden="true"></div>
+            <img src="/chirag-doctors-team.webp" alt="Chirag Global Hospitals colorectal specialists" width="1050" height="800" fetchpriority="high" class="mx-auto w-full max-w-[560px]" />
           </div>
         </div>
       </div>
     </section>
 
-    {/* 2 TRUST STRIP */}
-    <section class="relative z-10 mx-auto -mt-4 max-w-6xl px-4">
-      <dl class={`grid grid-cols-2 gap-px overflow-hidden rounded-3xl md:grid-cols-5 ${glass}`} data-stagger="80">
-        {trust.map((t, i) => (
-          <div class:list={["flex items-center gap-3 bg-white/60 p-4 md:flex-col md:text-center", i === 4 && "col-span-2 md:col-span-1"]}>
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#625587]/10 text-[#625587]"><Icon name={t.icon} class="h-5 w-5" /></span>
-            <div><dt class="text-xl font-bold md:text-2xl" data-count>{t.value}</dt><dd class="text-xs text-[#4b4560]">{t.label}</dd></div>
+    {/* STATS — white strip that overlaps the hero, icon + number + label */}
+    <div class="relative z-10 mx-auto -mt-6 max-w-6xl px-4 md:-mt-12 md:px-6">
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-[#eeeaf7] shadow-[0_30px_60px_-30px_rgb(79_67_128/0.45)] ring-1 ring-[#eeeaf7] lg:grid-cols-4" data-stagger="90">
+        {stats.map((s) => (
+          <div class="flex items-center gap-3 bg-white p-4 md:gap-4 md:p-6">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#625587] to-[#99509f] text-white shadow-[0_10px_20px_-10px_rgb(153_80_159/0.8)] md:h-14 md:w-14"><Icon name={s.icon} class="h-5 w-5 md:h-6 md:w-6" /></span>
+            <div class="flex min-w-0 flex-col-reverse">
+              <dt class={`text-[13px] leading-4 md:text-sm md:leading-5 ${muted}`}>{s.label}</dt>
+              <dd class={`text-2xl font-bold leading-tight md:text-3xl ${gradText}`} data-count>{s.value}</dd>
+            </div>
           </div>
         ))}
       </dl>
-    </section>
+    </div>
 
-    {/* 3 WHY LASER */}
-    <section class="mx-auto max-w-6xl px-4 py-20 md:py-28">
-      <div class="max-w-2xl" data-reveal>
-        <p class="text-sm font-semibold text-[#99509f]">Why laser</p>
-        <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight md:text-4xl">Less pain. Less bleeding. Faster recovery.</h2>
-      </div>
-      <div class="mt-10 grid gap-4 md:grid-cols-3 md:grid-rows-2">
-        <figure class="group relative min-h-72 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#efeaf9] to-[#f6ecf7] md:row-span-2" data-reveal="zoom">
-          <img src="/happypatient.avif" alt="A doctor with a smiling patient" width="998" height="617" loading="lazy" decoding="async" class="absolute bottom-0 left-1/2 w-[130%] max-w-none -translate-x-1/2 transition duration-700 group-hover:scale-105" />
-          <figcaption class={`absolute inset-x-4 top-4 rounded-2xl p-4 ${glass}`}>
-            <p class="font-semibold">Compared with conventional surgery</p>
-            <p class="text-sm text-[#4b4560]">Laser is the gentler way to treat piles.</p>
-          </figcaption>
-        </figure>
-        {benefits.map((b, i) => (
-          <article class="group rounded-[2rem] bg-white p-6 ring-1 ring-[#625587]/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#625587]/10" data-reveal style={`--d:${i * 90}ms`}>
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#625587] to-[#99509f] text-white shadow-lg shadow-[#625587]/20 transition duration-300 group-hover:rotate-6 group-hover:scale-110"><Icon name={b.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-5 text-lg font-semibold">{b.title}</h3>
-            <p class="mt-1 text-[15px] leading-6 text-[#4b4560]">{b.text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    {/* DOCTORS */}
-    <section class="bg-gradient-to-b from-[#fbfaff] via-[#f3eef9] to-[#fbfaff] py-20 md:py-28">
-      <div class="mx-auto max-w-6xl px-4">
-        <div data-reveal>
-          <p class="text-sm font-semibold text-[#99509f]">Your specialists</p>
-          <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight md:text-4xl">Experienced hands. Female doctors too.</h2>
-        </div>
-        <ul class="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-3 max-lg:[&>li:last-child]:col-span-2 max-lg:[&>li:last-child]:mx-auto max-lg:[&>li:last-child]:w-1/2" data-stagger="100">
-          {doctors.map((d) => (
-            <li class="group overflow-hidden rounded-[2rem] bg-white ring-1 ring-[#625587]/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#625587]/15">
-              <div class="relative flex h-44 items-end justify-center overflow-hidden bg-gradient-to-br from-[#e9e4f7] via-[#f2eefb] to-[#f6ecf7] md:h-60">
-                <div class="absolute bottom-0 h-32 w-32 rounded-full bg-white/60 blur-2xl md:h-44 md:w-44" aria-hidden="true"></div>
-                <img src={d.cutout} alt={d.name} width="380" height="480" loading="lazy" decoding="async" class="relative h-[92%] w-auto object-contain object-bottom transition duration-500 group-hover:scale-105" />
-                <span class={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#625587] ${glass}`}>{d.experience}</span>
-              </div>
-              <div class="p-4 md:p-5">
-                <h3 class="text-[15px] font-semibold md:text-base">{d.name}</h3>
-                <p class="mt-1 text-xs leading-5 text-[#4b4560] md:text-sm">{d.role}</p>
-                <p class="mt-2 hidden text-xs text-[#625587] md:block">{d.qualification}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    {/* 5 JOURNEY */}
-    <section class="mx-auto max-w-3xl px-4 py-20 md:py-28">
-      <div class="text-center" data-reveal>
-        <p class="text-sm font-semibold text-[#99509f]">Your journey</p>
-        <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight md:text-4xl">From first visit to back at work</h2>
-      </div>
-      <ol class="relative mt-12" data-progress>
-        <span class="absolute bottom-6 left-6 top-6 w-0.5 bg-[#625587]/15" aria-hidden="true"></span>
-        <span class="absolute bottom-6 left-6 top-6 w-0.5 origin-top bg-gradient-to-b from-[#625587] to-[#99509f]" style="transform:scaleY(var(--p,1))" aria-hidden="true"></span>
-        {journey.map((s, i) => (
-          <li class="relative flex gap-5 pb-8 last:pb-0" data-reveal="left" style={`--d:${i * 60}ms`}>
-            <span class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#625587] shadow-lg shadow-[#625587]/15 ring-1 ring-[#625587]/15"><Icon name={s.icon} class="h-5 w-5" /></span>
-            <div class="flex-1 rounded-3xl bg-white p-5 ring-1 ring-[#625587]/10 transition hover:shadow-lg hover:shadow-[#625587]/10">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#99509f]">{s.when}</p>
-              <h3 class="mt-1 text-lg font-semibold">{s.title}</h3>
-              <p class="mt-1 text-[15px] leading-6 text-[#4b4560]">{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    {/* 6 COMPARISON */}
-    <section class="bg-gradient-to-b from-[#fbfaff] via-[#f3eef9] to-[#fbfaff] py-20 md:py-28">
-      <div class="mx-auto max-w-5xl px-4">
-        <h2 class="no-section-heading text-center text-3xl font-bold tracking-tight md:text-4xl" data-reveal>Laser vs conventional surgery</h2>
-        <div class="mt-10 grid gap-5 md:grid-cols-2">
-          <div class="tpl-glow-border rounded-[2rem]" style="--g2:#99509f" data-reveal="left">
-            <div class="h-full rounded-[2rem] bg-white p-6 md:p-8">
-              <p class="inline-flex items-center gap-2 rounded-full bg-[#625587] px-3 py-1 text-xs font-semibold text-white"><Icon name="sparkles" class="h-3.5 w-3.5" /> Laser treatment</p>
-              <ul class="mt-5 divide-y divide-[#625587]/10">
-                {comparison.map((r) => <li class="flex items-start gap-3 py-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#99509f] text-white"><Icon name="check" class="h-3 w-3" stroke={3} /></span><span><span class="block text-xs text-[#4b4560]">{r.label}</span><span class="font-semibold">{r.laser}</span></span></li>)}
-              </ul>
-            </div>
-          </div>
-          <div class="rounded-[2rem] bg-white/60 p-6 ring-1 ring-[#1b1530]/10 md:p-8" data-reveal="right">
-            <p class="inline-flex rounded-full bg-[#1b1530]/5 px-3 py-1 text-xs font-semibold text-[#4b4560]">Conventional surgery</p>
-            <ul class="mt-5 divide-y divide-[#1b1530]/10">
-              {comparison.map((r) => <li class="flex items-start gap-3 py-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1b1530]/10 text-[#4b4560]"><Icon name="x" class="h-3 w-3" stroke={3} /></span><span><span class="block text-xs text-[#4b4560]">{r.label}</span><span class="text-[#4b4560]">{r.surgery}</span></span></li>)}
-            </ul>
+    {/* WHAT IS — live page text; the four layers as a depth scale */}
+    <section id="condition" class={pad}>
+      <div class={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-14`}>
+        <div class="relative" data-reveal="left">
+          <div class="absolute -bottom-4 -right-4 h-full w-full rounded-[32px] bg-gradient-to-br from-[#e6e0f7] via-[#f6dcef] to-[#ffe6b3]" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[32px]">
+            <img src="/coloncancer/colon%20cancer.webp" alt="A doctor explaining a model of the colon" width="1019" height="763" loading="lazy" decoding="async" class="aspect-[4/3] w-full scale-[1.12] object-cover" data-parallax="0.08" />
           </div>
         </div>
-        <p class="mt-4 text-center text-xs text-[#4b4560]">The doctor decides which treatment suits your condition.</p>
-      </div>
-    </section>
-
-    {/* 7 MYTHS */}
-    <section class="mx-auto max-w-6xl px-4 py-20 md:py-28">
-      <h2 class="no-section-heading text-3xl font-bold tracking-tight md:text-4xl" data-reveal>Common worries, cleared up</h2>
-      <ul class="mt-10 grid gap-4 md:grid-cols-3" data-stagger="120">
-        {myths.map((m) => (
-          <li class="rounded-[2rem] bg-white p-6 ring-1 ring-[#625587]/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#625587]/10">
-            <p class="inline-flex items-center gap-1.5 rounded-full bg-[#fde8e8] px-2.5 py-1 text-xs font-semibold text-[#9b2c2c]"><Icon name="x" class="h-3 w-3" stroke={3} /> Myth</p>
-            <p class="mt-3 text-lg font-semibold text-[#4b4560] line-through decoration-[#9b2c2c]/40">{m.myth}</p>
-            <p class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#efeaf9] px-2.5 py-1 text-xs font-semibold text-[#4f4470]"><Icon name="check" class="h-3 w-3" stroke={3} /> Fact</p>
-            <p class="mt-3 text-[15px] leading-7">{m.fact}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    {/* 8 REVIEWS */}
-    <section class="overflow-hidden bg-gradient-to-b from-[#fbfaff] via-[#f3eef9] to-[#fbfaff] py-20 md:py-28">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4" data-reveal>
         <div>
-          <p class="text-sm font-semibold text-[#99509f]">Patient stories</p>
-          <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight md:text-4xl">Rated {facts.rating}<span class="text-[#C77F00]">★</span> by {facts.reviewCount} patients</h2>
+          <p class={eyebrow} data-reveal>Understand the condition</p>
+          <h2 class={`${h2} mt-3`} data-words>What is colorectal cancer?</h2>
+          <p class={`mt-4 text-lg leading-8 ${muted}`} data-reveal>{whatIs.paragraphs[0]}</p>
         </div>
-        <a href={facts.reviewsUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#625587] transition-all hover:gap-2.5">Read all on Google <Icon name="arrow" class="h-4 w-4" /></a>
       </div>
-      <div class="tpl-marquee mt-10" style="--dur:50s;--gap:1.25rem">
-        <ul class="tpl-track">
-          {[...reviews, ...reviews].map((r, i) => (
-            <li class:list={["w-[300px] shrink-0 rounded-[2rem] bg-white p-6 ring-1 ring-[#625587]/10 md:w-[380px]", i >= reviews.length && "tpl-dup"]} aria-hidden={i >= reviews.length ? "true" : undefined}>
-              <div class="flex items-center justify-between">
-                <span class="flex gap-0.5 text-[#C77F00]" role="img" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span>
-                <Icon name="quote" class="h-6 w-6 text-[#625587]/15" />
-              </div>
-              <blockquote class="mt-4 text-[15px] leading-7 text-[#2d2740]">“{r.quote}”</blockquote>
-              <p class="mt-5 flex items-center gap-3 text-sm font-semibold"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#625587] to-[#99509f] text-white">{r.name[0]}</span>{r.name} <span class="font-normal text-[#4b4560]">· Google review</span></p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    {/* 9 COST & EMI */}
-    <section class="mx-auto max-w-6xl px-4 py-20 md:py-28">
-      <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-[#1b1530] p-6 text-white md:p-12" data-reveal="zoom">
-        <div class="tpl-blob absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full bg-[#625587] opacity-60 blur-3xl" aria-hidden="true"></div>
-        <div class="tpl-blob absolute -bottom-24 left-10 -z-10 h-72 w-72 rounded-full bg-[#99509f] opacity-40 blur-3xl [animation-delay:-8s]" aria-hidden="true"></div>
-        <div class="grid gap-10 md:grid-cols-2">
-          <div>
-            <p class="text-sm font-semibold text-[#F8B956]">Transparent pricing</p>
-            <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight md:text-4xl">Clear cost. Easy EMI.</h2>
-            <p class="mt-6 text-sm text-white/70">Packages starting from</p>
-            <p class="text-5xl font-bold tracking-tight md:text-6xl"><span data-count>{facts.startingPrice}</span></p>
-            <ul class="mt-6 space-y-3">
-              {cost.points.map((p, i) => <li class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10"><Icon name={cost.pointIcons[i]} class="h-4.5 w-4.5" /></span>{p}</li>)}
-            </ul>
-            <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="cost-whatsapp" class="tpl-shine mt-8 inline-flex min-h-14 items-center gap-2.5 rounded-2xl bg-[#F8B956] px-7 font-semibold text-[#1b1530] transition hover:-translate-y-0.5">
-              <Icon name="whatsapp" class="h-5 w-5" /> Get my estimate on WhatsApp
-            </a>
-          </div>
-          <div class="space-y-4">
-            <div class="rounded-3xl bg-white/[0.07] p-6 ring-1 ring-white/10 backdrop-blur">
-              <h3 class="font-semibold">What decides your final cost</h3>
-              <ul class="mt-4 space-y-3">{cost.factors.map((f) => <li><p class="font-medium">{f.title}</p><p class="text-sm text-white/70">{f.text}</p></li>)}</ul>
-            </div>
-            <div class="rounded-3xl bg-white/[0.07] p-6 ring-1 ring-white/10 backdrop-blur">
-              <h3 class="font-semibold">Your estimate in 3 steps</h3>
-              <ol class="mt-4 space-y-3">{cost.steps.map((s, i) => <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F8B956] text-xs font-bold text-[#1b1530]">{i + 1}</span><div><p class="font-medium">{s.title}</p><p class="text-sm text-white/70">{s.text}</p></div></li>)}</ol>
-            </div>
-          </div>
+      <div class={`${wrap} mt-10 md:mt-14`}>
+        <div class="rounded-[28px] bg-[#f8f6fd] p-6 md:p-10" data-reveal>
+          <p class={`max-w-4xl leading-8 ${muted}`}>{whatIs.paragraphs[1]}</p>
+          <ol class="mt-6 grid gap-2 sm:grid-cols-4" aria-label="The four layers of the bowel wall, from the inside lining to the outside" data-stagger="140">
+            {whatIs.layers.map((l, i) => (
+              <li class={`flex items-center gap-3 rounded-2xl px-4 py-3.5 font-semibold ${layerCls[i]}`}>
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/70 text-sm text-[#4f4380]">{i + 1}</span>{l.name}
+              </li>
+            ))}
+          </ol>
+          <p class={`mt-3 flex items-center gap-2 text-sm ${muted}`}>Inside lining <Icon name="arrow" class="h-4 w-4" /> outermost layer. The deeper it has spread, the higher the stage.</p>
         </div>
       </div>
     </section>
 
-    {/* 10 SYMPTOM CHECK */}
-    <section id="check" class="relative isolate overflow-hidden px-4 pb-20 md:pb-28">
-      <div class="tpl-blob absolute left-1/2 top-1/3 -z-10 h-96 w-96 -translate-x-1/2 rounded-full bg-[#e2dbf6] opacity-70 blur-3xl" aria-hidden="true"></div>
-      <div class="text-center" data-reveal>
-        <p class="text-sm font-semibold text-[#99509f]">30-second private check</p>
-        <h2 class="no-section-heading mt-2 text-3xl font-bold tracking-tight md:text-4xl">Not sure if you need treatment?</h2>
-        <p class="mx-auto mb-10 mt-3 max-w-xl text-[#4b4560]">Answer three quick questions and we'll suggest your next step.</p>
-      </div>
-      <div data-reveal="zoom"><SymptomCheck accent="#625587" cardClass={`rounded-[2rem] ${glass} bg-white/85`} /></div>
-    </section>
+    {/* SYMPTOMS — interactive self-check. Ticks stay on the device; the WhatsApp message lists
+        the ticked signs only if the visitor chooses to send it. Works as a plain list without JS. */}
+    <section id="symptoms" class={`bg-[#f8f6fd] ${pad}`}>
+      <div class={wrap}>
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class={eyebrow} data-reveal>Warning signs</p>
+            <h2 class={`${h2} mt-3`} data-words>Notice any of these? Get checked early.</h2>
+            <p class={`mt-4 text-lg leading-8 ${muted}`} data-reveal>Many have simple causes, but they should always be checked by a specialist.</p>
+          </div>
+          <p class="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#4f4380] ring-1 ring-[#e4dff0] md:self-auto" data-reveal><Icon name="check" class="h-4 w-4 text-[#99509f]" /> Tap the signs you've noticed</p>
+        </div>
 
-    {/* 11 PRIVACY & FEMALE DOCTORS */}
-    <section class="mx-auto max-w-6xl px-4 pb-20 md:pb-28">
-      <h2 class="no-section-heading text-3xl font-bold tracking-tight md:text-4xl" data-reveal>Private, respectful care</h2>
-      <div class="mt-10 grid gap-4 md:grid-cols-[1.5fr_1fr]">
-        <ul class="grid gap-4 sm:grid-cols-3" data-stagger="100">
-          {privacy.map((p) => (
-            <li class="rounded-[2rem] bg-white p-6 ring-1 ring-[#625587]/10">
-              <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#625587]/10 text-[#625587]"><Icon name={p.icon} class="h-5 w-5" /></span>
-              <h3 class="mt-4 font-semibold">{p.title}</h3>
-              <p class="mt-1 text-sm leading-6 text-[#4b4560]">{p.text}</p>
-            </li>
-          ))}
-        </ul>
-        <div class="rounded-[2rem] bg-gradient-to-br from-[#625587] to-[#7d6bb0] p-6 text-white" data-reveal="right">
-          <p class="font-semibold">Prefer a female doctor?</p>
-          <ul class="mt-4 space-y-3">
-            {femaleDoctors.map((d) => (
-              <li class="flex items-center gap-3 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15">
-                <img src={d.img} alt={d.name} width="250" height="250" loading="lazy" decoding="async" class="h-12 w-12 rounded-full bg-white object-cover object-top" />
-                <div><p class="font-semibold">{d.name}</p><p class="text-xs text-white/80">{d.experience} experience</p></div>
+        <div class="mt-10 grid gap-5 md:mt-12 lg:grid-cols-[1.35fr_0.65fr] lg:items-start lg:gap-6" data-symptoms>
+          <ul class="grid gap-3 sm:grid-cols-2" data-stagger="70">
+            {symptoms.map((s, i) => (
+              <li>
+                <label class="group flex h-full cursor-pointer gap-4 rounded-[24px] bg-white p-5 ring-1 ring-[#e9e4f4] transition hover:-translate-y-0.5 hover:ring-[#c6b8ea] has-[:checked]:bg-[#fbf3fb] has-[:checked]:ring-2 has-[:checked]:ring-[#99509f] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#625587] md:p-6">
+                  <input type="checkbox" class="peer sr-only" value={s.title} data-symptom />
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#cfc5e6] text-transparent transition group-has-[:checked]:border-transparent group-has-[:checked]:bg-gradient-to-br group-has-[:checked]:from-[#625587] group-has-[:checked]:to-[#99509f] group-has-[:checked]:text-white" aria-hidden="true"><Icon name="check" class="h-4 w-4" /></span>
+                  <span class="min-w-0">
+                    <span class="block text-sm font-bold text-[#87408c]">Sign {i + 1}</span>
+                    <span class="mt-0.5 block text-lg font-bold">{s.title}</span>
+                    <span class={`mt-1 block leading-7 ${muted}`}>{s.text}</span>
+                  </span>
+                </label>
               </li>
             ))}
           </ul>
+
+          <aside class={`relative isolate overflow-hidden rounded-[28px] p-6 text-white shadow-[0_30px_60px_-30px_rgb(79_67_128/0.7)] md:p-8 lg:sticky lg:top-28 ${grad}`} data-reveal="right">
+            <div class="tpl-blob absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-[#F8B956]/25 blur-3xl" aria-hidden="true"></div>
+            <p class="text-sm font-bold uppercase tracking-[0.14em] text-[#F8B956]">Your quick check</p>
+            <p class="mt-3 flex items-baseline gap-2"><span class="text-6xl font-bold leading-none" data-sc-count>0</span><span class="text-lg text-white/85">of {symptoms.length} signs ticked</span></p>
+            <div class="mt-4 h-2 overflow-hidden rounded-full bg-white/15" aria-hidden="true"><span class="block h-full w-0 rounded-full bg-[#F8B956] transition-all duration-500" data-sc-bar></span></div>
+            <p class="mt-5 min-h-[4.5rem] leading-7 text-white/90" aria-live="polite" data-sc-msg>Tick any signs you've noticed. If you have even one, it is worth speaking to a specialist.</p>
+            <div class="mt-6 grid gap-3">
+              <a href={whatsappWith("Hi, I'd like to get my symptoms checked by a colorectal specialist.")} data-wa-base={whatsappWith("")} target="_blank" rel="noopener noreferrer" data-cta="symptoms-whatsapp" class={btnGold} data-sc-wa><Icon name="whatsapp" class="h-5 w-5" /> Ask a specialist</a>
+              <a href={toTel(phone)} data-cta="symptoms-call" class="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-white/15 px-7 font-semibold text-white ring-1 ring-white/40 transition hover:bg-white/25"><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+            </div>
+            <p class="mt-5 flex items-start gap-2 text-sm text-white/80"><Icon name="lock" class="mt-0.5 h-4 w-4 shrink-0" /> Your ticks stay on your device. This is not a diagnosis.</p>
+          </aside>
         </div>
       </div>
     </section>
 
-    {/* 12 LOCATION */}
-    <section class="mx-auto max-w-6xl px-4 pb-20 md:pb-28">
-      <div class="relative overflow-hidden rounded-[2.5rem] bg-white ring-1 ring-[#625587]/10" data-reveal="zoom">
-        <a href={facts.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="map-image" class="block">
-          <img src="/chirag-map.webp" alt="Chirag Global Hospitals building in BTM 2nd Stage, Bengaluru" width="1600" height="1066" loading="lazy" decoding="async" class="h-72 w-full object-cover md:h-[26rem]" />
+    {/* TREATMENT — stacking cards */}
+    <section id="treatment" class={pad}>
+      <div class={`${wrap} grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14`}>
+        <div>
+          <div class="lg:sticky lg:top-28">
+            <p class={eyebrow} data-reveal>Treatment</p>
+            <h2 class={`${h2} mt-3`} data-words>A plan built around your stage and needs</h2>
+            <p class={`mt-4 text-lg leading-8 ${muted}`} data-reveal>Surgeons and oncologists agree your plan together and explain it clearly before anything starts.</p>
+            <div class="mt-8" data-reveal><a href={wa} target="_blank" rel="noopener noreferrer" data-cta="treatment-whatsapp" class={btnGrad}><Icon name="whatsapp" class="h-5 w-5" /> Ask which suits you</a></div>
+          </div>
+        </div>
+        <ol class="tpl-stack space-y-4 [--stack-top:88px] md:[--stack-top:110px]">
+          {treatments.map((t, i) => (
+            <li style={`--i:${i}`}>
+              <div class={`flex gap-5 rounded-[28px] p-6 shadow-[0_-12px_40px_-24px_rgb(79_67_128/0.45)] ring-1 ring-[#eeeaf7] md:p-8 ${i % 2 ? "bg-white" : tones[i].bg}`}>
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#625587] to-[#99509f] text-white shadow-[0_10px_20px_-10px_rgb(153_80_159/0.8)]"><Icon name={t.icon} class="h-6 w-6" /></span>
+                <div>
+                  <p class="text-sm font-bold text-[#87408c]">0{i + 1} / 0{treatments.length}</p>
+                  <h3 class="mt-1 text-xl font-bold">{t.title}</h3>
+                  <p class={`mt-2 leading-7 ${muted}`}>{t.text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {/* DOCTORS — featured chief surgeon + two detailed cards + women-specialist note */}
+    <section id="doctors" class={`bg-[#f8f6fd] ${pad}`}>
+      <div class={wrap}>
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class={eyebrow} data-reveal>Your specialists</p>
+            <h2 class={`${h2} mt-3`} data-words>Meet your colorectal specialists</h2>
+          </div>
+          <p class={`max-w-sm leading-7 ${muted}`} data-reveal>One team takes care of you, from the first visit to follow-up.</p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:mt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6">
+          <article class={`relative isolate grid overflow-hidden rounded-[32px] text-white sm:grid-cols-[1fr_0.9fr] ${grad}`} data-reveal="zoom">
+            <div class="tpl-blob absolute -left-20 -top-20 -z-10 h-72 w-72 rounded-full bg-[#F8B956]/25 blur-3xl" aria-hidden="true"></div>
+            <div class="relative z-10 flex flex-col p-6 md:p-9">
+              <p class="inline-flex items-center gap-2 self-start rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur"><Icon name="award" class="h-4 w-4 text-[#F8B956]" /> Chief colorectal surgeon</p>
+              <h3 class="mt-5 text-2xl font-bold md:text-3xl">{lead.name}</h3>
+              <p class="mt-2 leading-7 text-white/90">{lead.role}</p>
+              <dl class="mt-6 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15"><dt class="text-sm text-white/75">Experience</dt><dd class="mt-0.5 text-2xl font-bold text-[#F8B956]">{lead.experience}</dd></div>
+                <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15"><dt class="text-sm text-white/75">Qualification</dt><dd class="mt-0.5 text-[15px] font-semibold leading-5">{lead.qualification}</dd></div>
+              </dl>
+              <div class="mt-auto pt-7">
+                <a href={whatsappWith(`Hi, I'd like to book a consultation with ${lead.name}.`)} target="_blank" rel="noopener noreferrer" data-cta="doctor-whatsapp" class={`w-full ${btnGold}`}><Icon name="calendar" class="h-5 w-5" /> Book with {lead.name.replace(" M R", "")}</a>
+              </div>
+            </div>
+            <div class="relative flex items-end justify-center px-6 pt-2 sm:pt-10">
+              <div class="absolute bottom-0 left-1/2 aspect-square w-[85%] -translate-x-1/2 translate-y-1/4 rounded-full bg-white/12" aria-hidden="true"></div>
+              <img src={lead.cutout} alt={lead.name} width="474" height="524" loading="lazy" decoding="async" class="relative h-72 w-auto object-contain object-bottom sm:h-[400px]" />
+            </div>
+          </article>
+
+          <div class="grid gap-5">
+            {team.map((d, i) => (
+              <article class="group flex gap-4 overflow-hidden rounded-[28px] bg-white p-3 ring-1 ring-[#e9e4f4] transition hover:-translate-y-1 hover:shadow-[0_26px_50px_-30px_rgb(79_67_128/0.6)] md:gap-5" data-reveal="right" style={`--d:${150 + i * 150}ms`}>
+                <div class={`flex w-32 shrink-0 items-end justify-center overflow-hidden rounded-[22px] pt-3 md:w-40 ${i ? "bg-gradient-to-b from-[#ffe6b3] to-[#fff5df]" : "bg-gradient-to-b from-[#f6dcef] to-[#fbeef7]"}`}>
+                  <img src={d.cutout} alt={d.name} width="378" height="487" loading="lazy" decoding="async" class="h-40 w-auto origin-bottom object-contain object-bottom transition duration-700 group-hover:scale-105 md:h-48" />
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col py-2 pr-2">
+                  <span class={`self-start rounded-full px-3 py-1 text-sm font-semibold ${tones[i + 1].bg} ${tones[i + 1].fg}`}>{d.experience}</span>
+                  <h3 class="mt-3 text-lg font-bold leading-snug">{d.name}</h3>
+                  <p class={`mt-1 text-[15px] leading-6 ${muted}`}>{d.role}</p>
+                  <p class="mt-1 text-sm text-[#6b6480]">{d.qualification}</p>
+                  <a href={whatsappWith(`Hi, I'd like to book a consultation with ${d.name}.`)} target="_blank" rel="noopener noreferrer" data-cta="doctor-whatsapp" class="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-2 font-semibold text-[#625587] transition hover:gap-2.5">Book a consultation <Icon name="arrow" class="h-4 w-4" /></a>
+                </div>
+              </article>
+            ))}
+            <p class="flex items-center gap-3 rounded-[24px] bg-white p-4 text-[15px] leading-6 ring-1 ring-[#e9e4f4] md:p-5" data-reveal>
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f9ecf7] text-[#87408c]"><Icon name="user" class="h-5 w-5" /></span>
+              <span><strong>Prefer a woman doctor?</strong> <span class={muted}>Dr. Shreedevi and Dr. Jyotsna are available for consultations.</span></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* CARE JOURNEY — the line draws itself as you scroll */}
+    <section class={pad}>
+      <div class={wrap}>
+        <div class="mx-auto max-w-2xl text-center">
+          <p class={eyebrow} data-reveal>Your care, step by step</p>
+          <h2 class={`${h2} mt-3`} data-words>From first visit to follow-up</h2>
+          <p class={`mt-4 text-lg leading-8 ${muted}`} data-reveal>One team coordinates every step, so you always know what comes next.</p>
+        </div>
+        <ol class="relative mt-12 grid gap-5 md:mt-14 md:grid-cols-5 md:gap-4" data-progress>
+          <span class="absolute left-[10%] right-[10%] top-8 hidden h-1 origin-left rounded-full bg-gradient-to-r from-[#625587] via-[#99509f] to-[#F8B956] [transform:scaleX(var(--p,1))] md:block" aria-hidden="true"></span>
+          <span class="absolute bottom-10 left-8 top-8 w-1 origin-top rounded-full bg-gradient-to-b from-[#625587] via-[#99509f] to-[#F8B956] [transform:scaleY(var(--p,1))] md:hidden" aria-hidden="true"></span>
+          {careJourney.map((s, i) => (
+            <li class="relative flex gap-4 md:flex-col md:items-center md:text-center" data-reveal style={`--d:${i * 130}ms`}>
+              <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-[#625587] shadow-[0_12px_26px_-12px_rgb(98_85_135/0.7)] ring-4 ring-white"><Icon name={s.icon} class="h-7 w-7" /></span>
+              <div class="flex-1 rounded-2xl bg-[#f8f6fd] p-4 md:mt-5 md:w-full md:bg-transparent md:p-0">
+                <p class="text-sm font-bold text-[#87408c]">{i + 1}. {s.when}</p>
+                <h3 class="mt-0.5 font-bold">{s.title}</h3>
+                <p class={`mt-1 text-[15px] leading-6 ${muted}`}>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {/* WHY CHIRAG */}
+    <section class={`bg-[#f8f6fd] ${pad}`}>
+      <div class={`${wrap} grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14`}>
+        <div>
+          <div class="lg:sticky lg:top-28">
+            <p class={eyebrow} data-reveal>Why Chirag Global Hospitals</p>
+            <h2 class={`${h2} mt-3`} data-words>Comprehensive care. Advanced treatment.</h2>
+            <p class={`mt-4 text-lg leading-8 ${muted}`} data-reveal>An NABH-accredited hospital where colorectal surgeons and oncologists work as one team.</p>
+            <div class={`mt-8 grid grid-cols-2 gap-3 rounded-[28px] p-5 text-white ${grad}`} data-reveal="zoom">
+              <div><p class="text-3xl font-bold text-[#F8B956]">{facts.patients}</p><p class="text-sm text-white/85">patients treated</p></div>
+              <div><p class="text-3xl font-bold text-[#F8B956]">NABH</p><p class="text-sm text-white/85">accredited hospital</p></div>
+            </div>
+          </div>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2" data-stagger="90">
+          {whyChoose.map((w) => (
+            <li class="rounded-[24px] bg-white p-6 ring-1 ring-[#eeeaf7] transition hover:-translate-y-1 hover:shadow-[0_22px_44px_-26px_rgb(79_67_128/0.55)]">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f2effa] text-[#625587]"><Icon name={w.icon} class="h-6 w-6" /></span>
+              <h3 class="mt-4 text-lg font-bold">{w.title}</h3>
+              <p class={`mt-1.5 leading-7 ${muted}`}>{w.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {/* REVIEWS — band grows to full width, moving strip */}
+    <section id="reviews" class={`relative isolate overflow-hidden py-16 text-white md:py-24 ${grad}`} data-expand>
+      <div class="tpl-blob absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-[#F8B956]/20 blur-3xl" aria-hidden="true"></div>
+      <div class={`${wrap} flex flex-col gap-6 md:flex-row md:items-end md:justify-between`}>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-[#F8B956]">Patient stories</p>
+          <h2 class={`${h2} mt-3`} data-words>Trusted by patients and families</h2>
+        </div>
+        <a href={facts.reviewsUrl} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 self-start rounded-3xl bg-white/10 px-5 py-3 ring-1 ring-white/25 backdrop-blur transition hover:bg-white/15 md:self-auto">
+          <span class="text-5xl font-bold text-[#F8B956]">{facts.rating}</span>
+          <span class="text-sm leading-5"><span class="flex gap-0.5 text-[#F8B956]" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span>{facts.reviewCount} Google reviews →</span>
         </a>
-        <div class={`m-4 rounded-3xl p-5 md:absolute md:bottom-6 md:left-6 md:m-0 md:max-w-sm ${glass} bg-white/90`}>
-          <p class="flex items-center gap-2 font-semibold"><span style="--pulse:rgb(153 80 159/0.45)" class="tpl-pulse flex h-8 w-8 items-center justify-center rounded-full bg-[#99509f] text-white"><Icon name="pin" class="h-4 w-4" /></span> Chirag Global Hospitals</p>
-          <p class="mt-2 text-sm leading-6 text-[#4b4560]">{facts.address}</p>
-          <a href={facts.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="location-directions" class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#625587] px-5 text-sm font-semibold text-white"><Icon name="navigation" class="h-4 w-4" /> Get directions</a>
+      </div>
+      <div class="tpl-marquee mt-10 md:mt-14" style="--dur:70s;--gap:1.25rem">
+        <ul class="tpl-track py-2">
+          {[0, 1].map((copy) => crReviews.map((r, i) => (
+            <li class:list={["flex w-[300px] shrink-0 flex-col rounded-3xl bg-white p-6 text-[#1e1830] md:w-[380px]", copy ? "tpl-dup" : ""]} aria-hidden={copy ? "true" : undefined}>
+              <span class="flex gap-0.5 text-[#c98a12]" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span>
+              <blockquote class="mt-3 flex-1 leading-7">“{r.quote}”</blockquote>
+              <p class="mt-4 flex items-center gap-3 text-sm font-bold"><span class={`flex h-9 w-9 items-center justify-center rounded-full ${tones[i % 3].bg} ${tones[i % 3].fg}`}>{r.name[0]}</span>{r.name}</p>
+            </li>
+          )))}
+        </ul>
+      </div>
+    </section>
+
+    {/* COST */}
+    <section id="cost" class={pad}>
+      <div class={wrap}>
+        <div class="grid gap-8 rounded-[32px] bg-[linear-gradient(120deg,#f1edfb_0%,#f9e9f5_55%,#fff2d6_100%)] p-6 md:p-12 lg:grid-cols-2 lg:items-start lg:gap-12" data-reveal="zoom">
+          <div>
+            <p class={eyebrow}>Cost &amp; EMI</p>
+            <h2 class={`${h2} mt-3`} data-words>Know your cost before treatment starts</h2>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {crCost.points.map((p) => <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold"><Icon name={p.icon} class="h-4 w-4 text-[#99509f]" />{p.text}</li>)}
+            </ul>
+            <div class="mt-6 rounded-2xl bg-white/70 p-5">
+              <h3 class="font-bold">What decides your final cost</h3>
+              <ul class="mt-3 space-y-2.5">
+                {crCost.factors.map((f) => <li class="flex gap-3 text-[15px] leading-6"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-[#99509f]" /><span><strong>{f.title}:</strong> <span class={muted}>{f.text}</span></span></li>)}
+              </ul>
+            </div>
+            <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="cost-whatsapp" class={`mt-8 ${btnGrad}`}><Icon name="whatsapp" class="h-5 w-5" /> Get my estimate</a>
+          </div>
+          <ol class="relative space-y-3 lg:row-span-2" data-progress>
+            <span class="absolute bottom-10 left-[2.5rem] top-10 w-0.5 origin-top bg-gradient-to-b from-[#625587] to-[#F8B956] [transform:scaleY(var(--p,1))]" aria-hidden="true"></span>
+            {crCost.steps.map((s, i) => (
+              <li class="relative flex gap-4 rounded-2xl bg-white p-5" data-reveal="right" style={`--d:${i * 120}ms`}>
+                <span class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#625587] to-[#99509f] font-bold text-white">{i + 1}</span>
+                <div><h3 class="font-bold">{s.title}</h3><p class={`mt-0.5 leading-7 ${muted}`}>{s.text}</p></div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
 
-    {/* 13 FAQ */}
-    <div data-reveal><TplFaq /></div>
+    {/* FAQ */}
+    <section id="faq" class={`bg-[#f8f6fd] ${pad}`}>
+      <div class={`${wrap} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14`}>
+        <div>
+          <p class={eyebrow} data-reveal>FAQs</p>
+          <h2 class={`${h2} mt-3`} data-words>Your questions, answered</h2>
+          <div class={`relative mt-8 flex items-end gap-2 overflow-hidden rounded-[28px] pl-6 pt-6 text-white ${grad}`} data-reveal="zoom">
+            <div class="pb-6">
+              <p class="text-lg font-bold">Still unsure?</p>
+              <p class="mt-1 text-[15px] leading-6 text-white/85">Ask our specialists on WhatsApp. You can share your reports too.</p>
+              <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="faq-whatsapp" class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold text-[#4f4380] transition hover:-translate-y-0.5"><Icon name="whatsapp" class="h-5 w-5" /> Ask a question</a>
+            </div>
+            <img src={shreedevi.cutout} alt="" width="378" height="487" loading="lazy" decoding="async" class="h-48 w-auto shrink-0 object-contain object-bottom md:h-56" />
+          </div>
+        </div>
+        <div class="space-y-3" data-stagger="70">
+          {crFaqs.map((f) => (
+            <details class="group rounded-3xl bg-white px-6 ring-1 ring-[#eeeaf7] transition open:shadow-[0_16px_40px_-24px_rgb(79_67_128/0.45)]">
+              <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#625587] to-[#99509f] text-white transition group-open:rotate-45" aria-hidden="true"><Icon name="plus" class="h-4 w-4" /></span>
+              </summary>
+              <p class={`pb-6 leading-8 ${muted}`}>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
 
-    {/* 14 FINAL CTA */}
-    <section class="px-4 pb-16">
-      <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#625587] via-[#6f5fa0] to-[#99509f] px-6 py-14 text-center text-white md:py-20" data-reveal="zoom">
-        <div class="tpl-blob absolute -left-16 -top-16 -z-10 h-72 w-72 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
-        <div class="tpl-blob absolute -bottom-20 -right-10 -z-10 h-80 w-80 rounded-full bg-[#F8B956]/25 blur-3xl [animation-delay:-7s]" aria-hidden="true"></div>
-        <h2 class="no-section-heading text-3xl font-bold tracking-tight md:text-5xl">Don't put up with piles any longer</h2>
-        <p class="mx-auto mt-4 max-w-xl text-white/90">Talk to our team today and book a consultation with a specialist.</p>
+    {/* VISIT */}
+    <section class={pad}>
+      <div class={`${wrap} relative`}>
+        <div class="overflow-hidden rounded-[32px]" data-reveal="zoom">
+          <img src="/chirag-map.webp" alt="Chirag Global Hospitals building in BTM 2nd Stage, Bengaluru" width="1600" height="1066" loading="lazy" decoding="async" class="h-[300px] w-full scale-[1.18] object-cover md:h-[460px]" data-parallax="0.1" />
+        </div>
+        <div class="relative mx-3 -mt-20 rounded-[28px] bg-white p-6 shadow-[0_28px_60px_-28px_rgb(79_67_128/0.5)] md:absolute md:bottom-8 md:left-12 md:mx-0 md:mt-0 md:max-w-md md:p-8" data-reveal>
+          <p class={eyebrow}>Visit us</p>
+          <h2 class="no-section-heading mt-2 text-2xl font-bold leading-tight md:text-3xl">Colorectal care in BTM Layout, Bengaluru</h2>
+          <p class={`mt-3 flex gap-3 leading-7 ${muted}`}><Icon name="pin" class="mt-1 h-5 w-5 shrink-0 text-[#99509f]" />{facts.address}</p>
+          <a href={facts.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="location-directions" class={`mt-5 ${btnGrad} min-h-12!`}><Icon name="navigation" class="h-5 w-5" /> Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    {/* FINAL CTA */}
+    <section class={`relative isolate overflow-hidden py-16 text-center text-white md:py-24 ${grad}`} data-expand>
+      <div class="tpl-blob absolute -left-20 -top-20 -z-10 h-80 w-80 rounded-full bg-[#F8B956]/25 blur-3xl" aria-hidden="true"></div>
+      <div class="tpl-blob absolute -bottom-24 -right-10 -z-10 h-80 w-80 rounded-full bg-[#d58ad6]/30 blur-3xl" style="animation-delay:-8s" aria-hidden="true"></div>
+      <div class="mx-auto max-w-3xl px-4">
+        <h2 class={`${h2} mx-auto max-w-2xl`} data-words>Talk to a colorectal specialist today</h2>
+        <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-white/90">Book a consultation or a second opinion. Early evaluation means fewer delays.</p>
         <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href={toTel(phone)} data-cta="final-call" class="tpl-shine inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-white px-8 font-semibold text-[#625587] transition hover:-translate-y-0.5"><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
-          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="final-whatsapp" class="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-white/15 px-8 font-semibold ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25"><Icon name="whatsapp" class="h-5 w-5" /> WhatsApp us</a>
+          <a href={toTel(phone)} data-cta="final-call" class={btnGold}><Icon name="phone" class="h-5 w-5" /> Call {phone}</a>
+          <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="final-whatsapp" class="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-white/15 px-7 font-semibold text-white ring-1 ring-white/50 transition hover:-translate-y-0.5 hover:bg-white/25"><Icon name="whatsapp" class="h-5 w-5" /> WhatsApp us</a>
         </div>
       </div>
     </section>
   </main>
 
-  <TplFooter />
+  <Footer wa={wa} tone="plum" />
   <StickyCta whatsappHref={wa} />
 </BaseLayout>
+
+<script>
+  // Symptom self-check: count ticks, update the message, and put the ticked signs in the WhatsApp text.
+  document.querySelectorAll<HTMLElement>("[data-symptoms]").forEach((root) => {
+    const boxes = [...root.querySelectorAll<HTMLInputElement>("[data-symptom]")];
+    const count = root.querySelector<HTMLElement>("[data-sc-count]");
+    const bar = root.querySelector<HTMLElement>("[data-sc-bar]");
+    const msg = root.querySelector<HTMLElement>("[data-sc-msg]");
+    const wa = root.querySelector<HTMLAnchorElement>("[data-sc-wa]");
+    const base = wa?.dataset.waBase ?? "";
+    const update = () => {
+      const picked = boxes.filter((b) => b.checked).map((b) => b.value);
+      const n = picked.length;
+      if (count) count.textContent = String(n);
+      if (bar) bar.style.width = `${(n / boxes.length) * 100}%`;
+      if (msg) {
+        msg.textContent = n === 0
+          ? "Tick any signs you've noticed. If you have even one, it is worth speaking to a specialist."
+          : n === 1
+            ? "Thank you. This sign should be checked by a colorectal specialist. Early evaluation reduces delays and improves outcomes."
+            : `You've noticed ${n} signs. Please get them checked by a colorectal specialist soon. Early evaluation reduces delays and improves outcomes.`;
+      }
+      if (wa && base && n) {
+        const text = `Hi, I'd like to see a colorectal specialist. I have noticed: ${picked.join(", ")}.`;
+        wa.href = base.replace(/text=[^&]*/, "text=" + encodeURIComponent(text));
+      }
+    };
+    boxes.forEach((b) => b.addEventListener("change", update));
+  });
+</script>

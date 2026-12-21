@@ -1,4 +1,4 @@
-// Shared content for the ad landing-page templates (/newdesign/template-1 … template-5).
+// Shared content for the ad landing-page templates (/newdesign designs and the aurora pages).
 // Every claim here already appears on the live pages; keep it that way. Health ads are
 // reviewed by Google/Meta, and a figure that can't be backed up is a compliance risk.
 
