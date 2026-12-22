@@ -45,6 +45,27 @@ export const doctors = [
   },
 ];
 
+// More proctology specialists from the live /colorectal-cancer page. Kept separate so pages that
+// show exactly three doctors (3-column grids) are unchanged; Design 1 lists doctors + moreDoctors.
+export const moreDoctors = [
+  {
+    name: "Dr. Prithvija Chakravarthy",
+    role: "Proctologist",
+    qualification: "BAMS, MD (Ayu), YIC (Yoga – SVYASA)",
+    experience: "10 Years",
+    img: "/doctorprithvicard.avif",
+    cutout: "/templates/dr-prithvija.webp",
+  },
+  {
+    name: "Dr. Suchitra N Adiga",
+    role: "Proctologist",
+    qualification: "BAMS, MS (Ayu)",
+    experience: "8 Years",
+    img: "/doctorsuchithracard.avif",
+    cutout: "/templates/dr-suchitra.webp",
+  },
+];
+
 // Real Google reviews, already used on /piles/best-piles-laser-treatment-in-bangalore.
 // `quote` is a verbatim excerpt for short layouts; `text` is the full review.
 export const reviews = [
