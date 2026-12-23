@@ -1,4 +1,4 @@
-// Shared content for the ad landing-page templates (/newdesign/template-1 … template-5).
+// Shared content for the ad landing-page templates (/newdesign designs and the aurora pages).
 // Every claim here already appears on the live pages; keep it that way. Health ads are
 // reviewed by Google/Meta, and a figure that can't be backed up is a compliance risk.
 
@@ -42,6 +42,27 @@ export const doctors = [
     experience: "4 Years",
     img: "/doctorjyotsnacard.avif",
     cutout: "/templates/dr-jyotsna.webp",
+  },
+];
+
+// More proctology specialists from the live /colorectal-cancer page. Kept separate so pages that
+// show exactly three doctors (3-column grids) are unchanged; Design 1 lists doctors + moreDoctors.
+export const moreDoctors = [
+  {
+    name: "Dr. Prithvija Chakravarthy",
+    role: "Proctologist",
+    qualification: "BAMS, MD (Ayu), YIC (Yoga – SVYASA)",
+    experience: "10 Years",
+    img: "/doctorprithvicard.avif",
+    cutout: "/templates/dr-prithvija.webp",
+  },
+  {
+    name: "Dr. Suchitra N Adiga",
+    role: "Proctologist",
+    qualification: "BAMS, MS (Ayu)",
+    experience: "8 Years",
+    img: "/doctorsuchithracard.avif",
+    cutout: "/templates/dr-suchitra.webp",
   },
 ];
 

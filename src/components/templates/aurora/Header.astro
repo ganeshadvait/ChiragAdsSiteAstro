@@ -13,11 +13,13 @@ interface Props {
   nav?: { label: string; href: string }[];
   pill?: boolean;
   lang?: boolean;
+  wide?: boolean; // wider container with slimmer side padding (Design 1)
 }
 const {
   wa,
   pill = false,
   lang = false,
+  wide = false,
   nav = [
     { label: "Home", href: "#top" },
     { label: "Doctors", href: "#doctors" },
@@ -34,7 +36,7 @@ const callCls = pill
 ---
 
 <header class="sticky top-0 z-40 w-full border-b border-[#7966af]/10 bg-white/90 backdrop-blur-xl">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:h-[72px]">
+  <div class={`mx-auto flex h-16 items-center justify-between gap-3 md:h-[72px] ${wide ? "max-w-[1320px] px-4 sm:px-5 lg:px-6" : "max-w-6xl px-4"}`}>
     <a href="#top" class="flex shrink-0 items-center gap-3" aria-label="Chirag Global Hospitals, back to top">
       <img src="/logos/logo-t.png" alt="Chirag Global Hospitals" width="96" height="56" class="h-10 w-auto md:h-12" fetchpriority="high" />
       <img src="/Nabh-logo-img..avif" alt="NABH accredited" width="40" height="40" class="h-9 w-9 rounded-full bg-white object-contain max-[359px]:hidden md:h-10 md:w-10" />
@@ -80,11 +82,7 @@ const callCls = pill
     d.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => d.removeAttribute("open")));
     document.addEventListener("click", (e) => { if (!d.contains(e.target as Node)) d.removeAttribute("open"); });
   });
-
-  // Move the floating language switcher into the header slot (only when the page asks for it).
-  const slot = document.querySelector("header [data-lang-slot]");
-  const sw = document.querySelector("[data-lang-switcher]");
-  if (slot && sw) { slot.replaceWith(sw); sw.setAttribute("data-docked", ""); }
+  // Docking the language switcher into [data-lang-slot] is handled by Motion.astro.
 </script>
 
 <style>
@@ -92,14 +90,6 @@ const callCls = pill
   .menu .icon-close { display: none; }
   .menu[open] .icon-open { display: none; }
   .menu[open] .icon-close { display: block; }
-  /* Language switcher docked in the header: a 44px round icon button, panel drops down. */
-  :global(header [data-lang-switcher][data-docked]) { position: relative !important; inset: auto !important; z-index: auto; }
-  :global(header [data-docked] [data-lang-toggle]) { width: 44px; height: 44px; padding: 0 !important; justify-content: center; box-shadow: none; border-color: #ddd5ef; color: #625587; }
-  :global(header [data-docked] [data-lang-panel]) { position: absolute; top: calc(100% + 12px); bottom: auto; right: 0; left: auto; transform-origin: top right; }
-  @media (max-width: 767px) {
-    /* phones: pin the panel to the screen's right edge so it never runs off the left side */
-    :global(header [data-docked] [data-lang-panel]) { position: fixed; top: 72px; right: 16px !important; }
-  }
   @media (prefers-reduced-motion: no-preference) {
     :global(html) { scroll-behavior: smooth; }
   }
