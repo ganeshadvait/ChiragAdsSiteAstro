@@ -36,6 +36,7 @@ export const META_PHONE = "08065074720";
 const META_PHONE_PAGES = [
   "/piles/laser-treatment-for-piles-in-bangalore",
   "/fistula/laser-treatment-for-fistula-in-bangalore",
+  "/pilonidal-sinus-treatment-in-bangalore",
 ];
 // ────────────────────────────────────────────────────────────────
 
