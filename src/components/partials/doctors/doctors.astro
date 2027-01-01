@@ -26,7 +26,14 @@ type Props = {
   banner?: Banner;
 };
 
-const { heading, topDoctors, moreDoctors, banner = {} } = Astro.props;
+const { heading, topDoctors: allTop, moreDoctors: allMore, banner = {} } = Astro.props;
+
+// Doctors whose cards are hidden on every page for now. Their entries stay in each page's
+// list, so removing a name here brings the card back everywhere.
+const HIDDEN_DOCTORS = ["Prithvija", "Suchitra"];
+const isShown = (d: Doctor) => !HIDDEN_DOCTORS.some((n) => d.name.toLowerCase().includes(n.toLowerCase()));
+const topDoctors = allTop.filter(isShown);
+const moreDoctors = allMore.filter(isShown);
 const { heading: bannerHeading = "", points = [], buttonText = "", imageSrc = "" } = banner;
 ---
 
