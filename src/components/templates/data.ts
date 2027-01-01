@@ -47,7 +47,9 @@ export const doctors = [
 
 // More proctology specialists from the live /colorectal-cancer page. Kept separate so pages that
 // show exactly three doctors (3-column grids) are unchanged; Design 1 lists doctors + moreDoctors.
-export const moreDoctors = [
+// Hidden for now (same as the shared doctors component): remove a name to show that card again.
+export const HIDDEN_DOCTORS = ["Prithvija", "Suchitra"];
+const allMoreDoctors = [
   {
     name: "Dr. Prithvija Chakravarthy",
     role: "Proctologist",
@@ -65,6 +67,7 @@ export const moreDoctors = [
     cutout: "/templates/dr-suchitra.webp",
   },
 ];
+export const moreDoctors = allMoreDoctors.filter((d) => !HIDDEN_DOCTORS.some((n) => d.name.includes(n)));
 
 // Real Google reviews, already used on /piles/best-piles-laser-treatment-in-bangalore.
 // `quote` is a verbatim excerpt for short layouts; `text` is the full review.
